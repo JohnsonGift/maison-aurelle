@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{width:1920px;height:1080px;background:linear-gradient(135deg,#FBF5EF 0%,#F1E0D5 60%,#E9CDBF 100%)}
+.h{font-family:'Cormorant';font-weight:400;color:var(--cocoa);line-height:.98}
+.h i{color:var(--clay)}
+.phone{position:absolute;border-radius:58px;background:#1B1210;padding:14px;box-shadow:0 50px 100px rgba(58,38,33,.35)}
+.phone img{display:block;width:100%;height:100%;border-radius:46px;object-fit:cover;background:#ddd}
+.phone::before{content:"";position:absolute;left:50%;top:26px;width:110px;height:30px;border-radius:20px;background:#1B1210;transform:translateX(-50%);z-index:2}
+.lab{font-size:22px;letter-spacing:.36em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+.row{position:absolute;left:0;display:flex;gap:28px}
+.row img{width:320px;height:400px;border-radius:18px;box-shadow:0 26px 50px rgba(58,38,33,.22)}
+.get{background:rgba(255,255,255,.6);border:1.5px solid rgba(198,160,106,.55);border-radius:28px;padding:44px 40px;width:390px}
+.get b{display:block;font-family:'Cormorant';font-style:italic;font-size:72px;color:var(--gold);line-height:1}
+.get h4{font-family:'Cormorant';font-weight:500;font-size:46px;line-height:1.05;margin-top:18px;color:var(--cocoa)}
+.get p{font-size:24px;line-height:1.4;margin-top:14px;color:#7A5A50}
+</style></head>
+<body data-duration="32">
+<div class="stage">
+  <div class="blob drift1" style="width:800px;height:800px;left:-250px;top:-300px;background:#F3D3C4;opacity:.9"></div>
+  <div class="blob drift2" style="width:900px;height:900px;right:-300px;bottom:-400px;background:#E6C1A7;opacity:.7"></div>
+
+  <!-- A title -->
+  <section class="scene" data-in="0" data-out="4.2">
+    <div class="abs center" style="inset:0">
+      <div class="lab a fade" data-d=".2">Instagram content for med spas &amp; aesthetic clinics</div>
+      <h1 class="h words" data-d=".4" style="font-size:150px;margin-top:40px">Reels &amp; Carousels<br>that <i>book</i> appointments</h1>
+      <div class="hairline a grow" data-d="1.6" style="margin-top:50px;width:220px;color:var(--gold);opacity:1"></div>
+    </div>
+  </section>
+
+  <!-- B phones -->
+  <section class="scene" data-in="4.2" data-out="15.4">
+    <div class="abs" style="left:120px;top:330px;width:420px">
+      <div class="lab a fade" data-d=".1">01 · Reels</div>
+      <h2 class="h a up" data-d=".2" style="font-size:96px;margin-top:24px">Scroll-<br>stopping<br><i>motion</i></h2>
+      <p class="a fade" data-d=".6" style="margin-top:30px;font-size:28px;line-height:1.45;color:#7A5A50">Hooks in the first second,<br>on-brand animation,<br>IG safe-zone layouts.</p>
+    </div>
+    <div class="phone a up" data-d=".2" style="left:640px;top:200px;width:372px;height:640px"><img id="p1"></div>
+    <div class="phone a up" data-d=".35" style="left:1060px;top:175px;width:400px;height:690px;z-index:2"><img id="p2"></div>
+    <div class="phone a up" data-d=".5" style="left:1508px;top:200px;width:372px;height:640px"><img id="p3"></div>
+  </section>
+
+  <!-- C carousels -->
+  <section class="scene" data-in="15.4" data-out="22.4">
+    <div class="abs" style="left:120px;top:70px;right:120px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2">
+      <h2 class="h a up" data-d=".1" style="font-size:92px">02 · Save-worthy <i>carousels</i></h2>
+      <div class="lab a fade" data-d=".4" style="padding-bottom:16px">Educate · Convert · Get saved</div>
+    </div>
+    <div class="row" id="rowA" style="top:220px"></div>
+    <div class="row" id="rowB" style="top:650px"></div>
+  </section>
+
+  <!-- D what you get -->
+  <section class="scene" data-in="22.4" data-out="28">
+    <div class="abs center" style="left:0;right:0;top:120px">
+      <div class="lab a fade" data-d=".1">What you get</div>
+      <h2 class="h a up" data-d=".2" style="font-size:110px;margin-top:24px">Done-for-you, <i>on brand</i></h2>
+    </div>
+    <div class="abs" style="left:110px;right:110px;top:470px;display:flex;justify-content:space-between">
+      <div class="get a up" data-d=".5"><b>01</b><h4>Custom Reels</h4><p>9:16 animated videos in your colours, fonts &amp; voice.</p></div>
+      <div class="get a up" data-d=".7"><b>02</b><h4>Carousel Posts</h4><p>4:5 multi-slide posts built to be saved &amp; shared.</p></div>
+      <div class="get a up" data-d=".9"><b>03</b><h4>Captions &amp; Hashtags</h4><p>Ready-to-post copy with clear calls to action.</p></div>
+      <div class="get a up" data-d="1.1"><b>04</b><h4>Fast Delivery</h4><p>HD MP4 + PNG files, with revisions included.</p></div>
+    </div>
+  </section>
+
+  <!-- E CTA -->
+  <section class="scene" data-in="28" data-out="32">
+    <div class="abs center" style="inset:0">
+      <div class="lab a fade" data-d=".1">Your clinic · your brand · your glow</div>
+      <h2 class="h a blurin" data-d=".2" style="font-size:150px;margin-top:36px">Let’s make your feed<br><i>unforgettable.</i></h2>
+      <div class="btn shimmer a up" data-d=".8" style="margin-top:70px;background:var(--cocoa);color:var(--cream)">Order now <span style="font-size:40px">→</span></div>
+    </div>
+  </section>
+  <div class="grain"></div>
+</div>
+<script>
+const F = '../build/frames', fps = 30;
+const reels = [['p1', 'botox-myths', 4.2, 0], ['p2', 'hydrafacial', 4.2, 0], ['p3', 'holiday-glow', 4.2, 3.5]];
+const counts = { 'hydrafacial': 450, 'botox-myths': 510, 'holiday-glow': 450 };
+const mk = (id, c) => { const r = document.getElementById(id); for (let k = 0; k < 2; k++) for (let i = 1; i <= 6; i++) { const im = new Image(); im.src = `../output/carousels/${c}/slide-0${i}.png`; r.append(im); } };
+mk('rowA', 'which-facial'); mk('rowB', 'lip-filler');
+const W = 6 * 348;
+window.onSeek = t => {
+  const waits = [];
+  for (const [id, name, start, off] of reels) {
+    const n = counts[name], idx = Math.max(0, Math.floor((t - start + off) * fps)) % n;
+    const el = document.getElementById(id), src = `${F}/${name}/${String(idx + 1).padStart(4, '0')}.jpg`;
+    if (!el.src.endsWith(src.slice(2))) { el.src = src; waits.push(el.decode().catch(() => {})); }
+  }
+  const lt = Math.max(0, t - 15.4);
+  document.getElementById('rowA').style.transform = `translateX(${-120 - lt * 90}px)`;
+  document.getElementById('rowB').style.transform = `translateX(${-W + 1500 + lt * 90}px)`;
+  return Promise.all(waits);
+};
+window.__ready = Promise.all([...document.querySelectorAll('.row img')].map(i => i.decode()));
+</script>
+<script src="engine.js"></script>
+</body></html>

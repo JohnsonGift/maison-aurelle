@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{width:6480px;height:1350px;background:linear-gradient(90deg,#FBF5EF,#F3E4DA 30%,#FBF5EF 55%,#F1DED2 80%,#FBF5EF)}
+.slide{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+.pad{position:absolute;inset:90px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;letter-spacing:.36em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+.h{font-family:'Cormorant';font-weight:400;color:var(--cocoa);line-height:.98}
+.h i{color:var(--clay)}
+.skin{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--cocoa);color:var(--cream);font-size:24px;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.match{font-family:'Cormorant';font-style:italic;font-size:44px;color:var(--clay)}
+.treat{font-family:'Cormorant';font-weight:500;font-size:132px;line-height:.95;color:var(--cocoa)}
+ul{list-style:none;margin-top:40px}
+li{font-size:32px;line-height:1.4;color:#6E5047;padding:20px 0 20px 50px;position:relative;border-top:1.5px solid rgba(168,110,95,.22)}
+li::before{content:"";position:absolute;left:4px;top:34px;width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}
+.card{position:absolute;right:96px;bottom:110px;width:330px;height:430px;border-radius:999px 999px 30px 30px;overflow:hidden}
+.foot{position:absolute;left:96px;right:96px;bottom:70px;display:flex;justify-content:space-between;font-size:22px;letter-spacing:.2em;color:#9C7A6E;text-transform:uppercase}
+</style></head>
+<body>
+<div class="stage">
+  <!-- continuous line that flows across every slide -->
+  <svg class="abs" style="left:0;top:0" width="6480" height="1350"><path d="M-20 1180 C 500 1000, 800 1300, 1300 1150 S 2000 900, 2400 1180 S 3300 1300, 3600 1120 S 4400 950, 4800 1200 S 5800 1250, 6500 1080" fill="none" stroke="#C6A06A" stroke-width="2.5" opacity=".7"/></svg>
+
+  <!-- 1 cover -->
+  <div class="slide" style="left:0">
+    <div class="blob" style="width:560px;height:560px;left:300px;top:40px;background:#F0CDBE;opacity:.9"></div>
+    <div class="pad">
+      <div class="top"><span>Solène Med Spa</span><span>Skin guide</span></div>
+      <div class="eyebrow" style="margin-top:250px;color:var(--clay)">Facial finder</div>
+      <h1 class="h" style="font-size:168px;margin-top:30px">Which facial<br>is <i>right</i><br>for you?</h1>
+      <div style="margin-top:56px;font-size:34px;color:#7A5A50;line-height:1.4">Match your skin concern to the<br>treatment that actually fixes it.</div>
+    </div>
+    <div class="foot"><span>Save for later</span><span>Swipe →</span></div>
+  </div>
+
+  <!-- 2-5 matches -->
+  <div class="slide" style="left:1080px">
+    <div class="pad">
+      <div class="top"><span>01</span><span>Solène</span></div>
+      <div style="margin-top:120px"><span class="skin">Dry · Dehydrated</span></div>
+      <div class="match" style="margin-top:56px">your match →</div>
+      <div class="treat">HydraFacial</div>
+      <ul style="width:560px"><li>Deep hydration in one visit</li><li>Zero downtime, 30–45 min</li><li>Instant glow before events</li></ul>
+    </div>
+    <div class="card" style="background:radial-gradient(circle at 40% 30%,#fff,#E9C9BB 70%,#D3A594)"></div>
+    <div class="foot"><span>Swipe →</span><span>2 / 6</span></div>
+  </div>
+
+  <div class="slide" style="left:2160px">
+    <div class="pad">
+      <div class="top"><span>02</span><span>Solène</span></div>
+      <div style="margin-top:120px"><span class="skin">Acne-prone · Congested</span></div>
+      <div class="match" style="margin-top:56px">your match →</div>
+      <div class="treat">Chemical<br>Peel</div>
+      <ul style="width:560px"><li>Unclogs pores &amp; calms breakouts</li><li>Fades post-acne marks</li><li>Light flaking for 3–5 days</li></ul>
+    </div>
+    <div class="card" style="background:radial-gradient(circle at 40% 30%,#fff,#E7D7BF 70%,#CDB08A)"></div>
+    <div class="foot"><span>Swipe →</span><span>3 / 6</span></div>
+  </div>
+
+  <div class="slide" style="left:3240px">
+    <div class="pad">
+      <div class="top"><span>03</span><span>Solène</span></div>
+      <div style="margin-top:120px"><span class="skin">Fine lines · Texture</span></div>
+      <div class="match" style="margin-top:56px">your match →</div>
+      <div class="treat">Micro-<br>needling</div>
+      <ul style="width:560px"><li>Boosts your own collagen</li><li>Smooths scars &amp; texture</li><li>Best as a series of 3</li></ul>
+    </div>
+    <div class="card" style="background:radial-gradient(circle at 40% 30%,#fff,#D9DDD0 70%,#A8B49D)"></div>
+    <div class="foot"><span>Swipe →</span><span>4 / 6</span></div>
+  </div>
+
+  <div class="slide" style="left:4320px">
+    <div class="pad">
+      <div class="top"><span>04</span><span>Solène</span></div>
+      <div style="margin-top:120px"><span class="skin">Dull · Uneven tone</span></div>
+      <div class="match" style="margin-top:56px">your match →</div>
+      <div class="treat">Dermaplaning</div>
+      <ul style="width:560px"><li>Removes peach fuzz &amp; dead skin</li><li>Makeup glides on flawlessly</li><li>Pairs well with any facial</li></ul>
+    </div>
+    <div class="card" style="background:radial-gradient(circle at 40% 30%,#fff,#F0D3C8 70%,#C9988A)"></div>
+    <div class="foot"><span>Swipe →</span><span>5 / 6</span></div>
+  </div>
+
+  <!-- 6 CTA -->
+  <div class="slide" style="left:5400px;background:var(--cocoa);color:var(--cream)">
+    <div class="blob" style="width:700px;height:700px;left:-200px;top:-200px;background:#6B3F33;opacity:.7"></div>
+    <div class="pad center" style="justify-content:center">
+      <div class="eyebrow" style="color:var(--gold-lt)">Still not sure?</div>
+      <h2 class="h" style="color:var(--cream);font-size:132px;margin-top:40px">Book a <i style="color:var(--gold-lt)">free</i><br>skin consult</h2>
+      <div style="margin-top:40px;font-size:32px;line-height:1.45;color:#D8C3B6">We’ll analyse your skin and build<br>a plan that fits your goals.</div>
+      <div class="btn" style="margin-top:80px;background:var(--gold);color:var(--espresso)">Link in bio</div>
+      <div style="margin-top:70px;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt)">Save · Share · Send to a friend</div>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body></html>

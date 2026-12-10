@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{width:1080px;height:1350px;background:#111}
+#track{position:absolute;left:0;top:0;height:1350px;display:flex;will-change:transform}
+#track img{width:1080px;height:1350px;display:block}
+#dots{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:14px;padding:14px 20px;border-radius:999px;background:rgba(20,12,10,.35);backdrop-filter:blur(8px)}
+#dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45);transition:none}
+#dots i.on{background:#fff}
+#hand{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(0,0,0,.25);top:640px;opacity:0}
+</style></head>
+<body>
+<div class="stage"><div id="track"></div><div id="dots"></div><div id="hand"></div></div>
+<script>
+const q = new URLSearchParams(location.search), dir = q.get('dir'), n = +q.get('n') || 6;
+const HOLD = 1.8, SWIPE = 0.6;
+document.body.dataset.duration = (n * HOLD + (n - 1) * SWIPE + 0.4).toFixed(2);
+const track = document.getElementById('track'), dots = document.getElementById('dots'), hand = document.getElementById('hand');
+for (let i = 1; i <= n; i++) {
+  const im = new Image(); im.src = `${dir}/slide-${String(i).padStart(2, '0')}.png`; track.append(im);
+  dots.append(document.createElement('i'));
+}
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+window.onSeek = t => {
+  const seg = HOLD + SWIPE, k = Math.floor(t / seg), r = t - k * seg;
+  let pos = Math.min(k, n - 1), sw = 0;
+  if (k < n - 1 && r > HOLD) { sw = (r - HOLD) / SWIPE; pos = k + ease(sw); }
+  track.style.transform = `translateX(${-pos * 1080}px)`;
+  [...dots.children].forEach((d, i) => d.className = i === Math.round(pos) ? 'on' : '');
+  // fingertip that drags across during each swipe
+  const pre = k < n - 1 ? Math.max(0, (r - (HOLD - .35)) / .35) : 0;
+  if (k < n - 1 && r > HOLD - .35) {
+    const x = r > HOLD ? 820 - 620 * ease(sw) : 820;
+    hand.style.left = x + 'px';
+    hand.style.opacity = r > HOLD ? (1 - sw) * .9 : pre * .9;
+  } else hand.style.opacity = 0;
+  return Promise.all([...track.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+};
+window.__ready = Promise.all([...track.querySelectorAll('img')].map(i => i.decode()));
+</script>
+<script src="engine.js"></script>
+</body></html>

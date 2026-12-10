@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{width:1080px;height:1920px;background:linear-gradient(180deg,#2E1E19 0%,#24160F 100%);color:var(--cream)}
+.h1{font-family:'Cormorant';font-weight:400;font-size:136px;line-height:1;color:var(--cream)}
+.h1 i{color:var(--gold-lt)}
+.tag{display:inline-block;padding:14px 30px;border:2px solid currentColor;border-radius:999px;font-size:26px;letter-spacing:.32em;font-weight:500;text-transform:uppercase}
+.myth{position:relative;display:inline-block;font-family:'Cormorant';font-size:104px;line-height:1.02;color:#CDB8AA}
+.strike{position:absolute;left:-10px;right:-10px;top:52%;height:8px;background:var(--rose);border-radius:4px}
+.fact{background:var(--cream);color:var(--cocoa);border-radius:44px;padding:64px 64px 70px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.fact .tag{color:#5E7A55;border-color:#5E7A55;background:#E6ECDF}
+.fact p{font-family:'Cormorant';font-size:78px;line-height:1.06;margin-top:34px;font-weight:500}
+.fact small{display:block;font-family:'Jost';font-size:30px;line-height:1.4;margin-top:24px;color:#7A5A50}
+.num{font-family:'Cormorant';font-style:italic;font-size:340px;line-height:.8;color:rgba(198,160,106,.16);position:absolute;right:70px;top:330px}
+</style></head>
+<body data-duration="17">
+<div class="stage">
+  <div class="blob drift1" style="width:700px;height:700px;left:-260px;top:-200px;background:#6B3F33;opacity:.55"></div>
+  <div class="blob drift2" style="width:760px;height:760px;right:-320px;bottom:120px;background:#7A5A3A;opacity:.45"></div>
+  <div class="abs center" style="top:210px;left:0;right:0;color:var(--gold-lt)"><div class="brand">Solène<small>Med Spa · Injectables</small></div></div>
+
+  <!-- hook -->
+  <section class="scene" data-in="0" data-out="3.4">
+    <div class="abs" style="left:96px;right:96px;top:620px">
+      <div class="tag a pop" data-d=".1" style="color:var(--rose)">Myth busting</div>
+      <h1 class="h1 words" data-d=".3" style="margin-top:56px">3 Botox myths your <i>injector</i> hears every week</h1>
+      <div class="hairline a grow" data-d="1.4" style="margin-top:60px;width:260px;color:var(--gold);opacity:1"></div>
+      <div class="a fade" data-d="1.6" style="margin-top:34px;font-size:32px;letter-spacing:.06em;color:#CDB8AA">Save this before your first appointment</div>
+    </div>
+  </section>
+
+  <!-- myth 1 -->
+  <section class="scene" data-in="3.4" data-out="7.6">
+    <div class="num a fade" data-d="0">01</div>
+    <div class="abs" style="left:96px;right:96px;top:520px">
+      <div class="tag a fade" data-d=".1" style="color:var(--rose)">Myth</div>
+      <div style="margin-top:40px"><span class="myth a up" data-d=".2">“I’ll look frozen.”<span class="strike a grow" data-d="1.1" style="--dur:.6s"></span></span></div>
+    </div>
+    <div class="abs fact a up" data-d="1.5" style="left:76px;right:76px;top:900px">
+      <span class="tag">Fact</span>
+      <p>Natural results come down to dosing &amp; placement.</p>
+      <small>A skilled injector softens lines while keeping your expressions.</small>
+    </div>
+  </section>
+
+  <!-- myth 2 -->
+  <section class="scene" data-in="7.6" data-out="11.8">
+    <div class="num a fade" data-d="0">02</div>
+    <div class="abs" style="left:96px;right:96px;top:520px">
+      <div class="tag a fade" data-d=".1" style="color:var(--rose)">Myth</div>
+      <div style="margin-top:40px"><span class="myth a up" data-d=".2">“It’s only for wrinkles.”<span class="strike a grow" data-d="1.1" style="--dur:.6s"></span></span></div>
+    </div>
+    <div class="abs fact a up" data-d="1.5" style="left:76px;right:76px;top:900px">
+      <span class="tag">Fact</span>
+      <p>It’s also used for jaw clenching &amp; excessive sweating.</p>
+      <small>Ask us which concerns a neuromodulator can help with.</small>
+    </div>
+  </section>
+
+  <!-- myth 3 -->
+  <section class="scene" data-in="11.8" data-out="14.6">
+    <div class="num a fade" data-d="0">03</div>
+    <div class="abs" style="left:96px;right:96px;top:520px">
+      <div class="tag a fade" data-d=".1" style="color:var(--rose)">Myth</div>
+      <div style="margin-top:40px"><span class="myth a up" data-d=".2">“Results are permanent.”<span class="strike a grow" data-d=".9" style="--dur:.6s"></span></span></div>
+    </div>
+    <div class="abs fact a up" data-d="1.2" style="left:76px;right:76px;top:900px">
+      <span class="tag">Fact</span>
+      <p>Results typically last 3–4 months.</p>
+      <small>Regular touch-ups keep things smooth and consistent.</small>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="scene" data-in="14.6" data-out="17">
+    <div class="abs center" style="left:96px;right:96px;top:560px">
+      <div class="serif a blurin" data-d="0" style="font-size:118px;line-height:1.02">Natural results<br>start with an<br><i style="color:var(--gold-lt)">honest</i> consult.</div>
+      <div class="btn shimmer a up" data-d=".7" style="margin-top:96px;background:var(--gold);color:var(--espresso)">Book a free consult</div>
+      <div class="a fade" data-d="1" style="margin-top:56px;font-size:24px;letter-spacing:.08em;color:#9C8577">Results vary. Treatments performed by licensed medical providers.</div>
+    </div>
+  </section>
+  <div class="grain" style="opacity:.1;mix-blend-mode:screen"></div>
+</div>
+<script src="engine.js"></script>
+</body></html>

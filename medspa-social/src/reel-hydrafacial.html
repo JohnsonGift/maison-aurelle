@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{width:1080px;height:1920px;background:linear-gradient(170deg,#FBF5EF 0%,#F1E0D5 55%,#E6C7B9 100%)}
+.h1{font-family:'Cormorant';font-weight:400;font-size:150px;line-height:.98;letter-spacing:-.01em;color:var(--cocoa)}
+.h1 i{color:var(--clay);font-weight:400}
+.orb{width:540px;height:540px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#F7E4DA 30%,#E2B7A6 70%,#C99482 100%);box-shadow:0 60px 120px rgba(168,110,95,.35),inset -30px -40px 80px rgba(168,110,95,.35)}
+.drop{position:absolute}
+.step{display:flex;gap:44px;align-items:flex-start;text-align:left}
+.step .n{font-family:'Cormorant';font-style:italic;font-size:150px;line-height:.8;color:var(--gold);width:170px;flex:none}
+.step h3{font-family:'Cormorant';font-weight:500;font-size:76px;line-height:1;color:var(--cocoa)}
+.step p{font-size:34px;line-height:1.35;color:#7A5A50;margin-top:14px;font-weight:400}
+.badge{width:300px;height:300px;border-radius:50%;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.badge b{font-family:'Cormorant';font-weight:500;font-size:110px;line-height:.9;color:var(--cocoa)}
+.badge span{font-size:24px;letter-spacing:.24em;text-transform:uppercase;margin-top:12px;color:var(--clay);font-weight:500}
+</style></head>
+<body data-duration="15">
+<div class="stage">
+  <div class="blob drift1" style="width:700px;height:700px;left:-220px;top:-120px;background:#F6D9CC;opacity:.9"></div>
+  <div class="blob drift2" style="width:800px;height:800px;right:-300px;bottom:200px;background:#E8C3A8;opacity:.7"></div>
+
+  <!-- persistent brand mark -->
+  <div class="abs center" style="top:210px;left:0;right:0;color:var(--cocoa)">
+    <div class="brand">Solène<small>Med Spa · Skin Studio</small></div>
+  </div>
+
+  <!-- A · hook -->
+  <section class="scene" data-in="0" data-out="3.4">
+    <div class="abs center floaty" style="left:270px;top:390px"><div class="orb a blurin" data-d="0"></div></div>
+    <svg class="drop a pop" data-d=".5" style="left:720px;top:400px" width="90" height="120" viewBox="0 0 100 130"><path d="M50 4C50 4 92 58 92 86a42 42 0 0 1-84 0C8 58 50 4 50 4Z" fill="#fff" fill-opacity=".75" stroke="#C6A06A" stroke-width="2"/></svg>
+    <svg class="drop a pop" data-d=".75" style="left:250px;top:830px" width="56" height="74" viewBox="0 0 100 130"><path d="M50 4C50 4 92 58 92 86a42 42 0 0 1-84 0C8 58 50 4 50 4Z" fill="#fff" fill-opacity=".75" stroke="#C6A06A" stroke-width="2"/></svg>
+    <div class="abs" style="left:96px;right:96px;top:1020px">
+      <div class="eyebrow a fade" data-d=".2" style="color:var(--clay)">The 30-minute facial</div>
+      <h1 class="h1 words" data-d=".35" style="margin-top:30px;font-size:128px">What <i>one</i> HydraFacial does for your skin</h1>
+    </div>
+  </section>
+
+  <!-- B · 3 steps -->
+  <section class="scene" data-in="3.4" data-out="9.8">
+    <div class="abs" style="left:96px;right:96px;top:440px">
+      <div class="eyebrow a fade" data-d="0" style="color:var(--clay)">The 3-step glow</div>
+      <div class="hairline a grow" data-d=".1" style="margin-top:30px;width:200px;color:var(--gold);opacity:1"></div>
+    </div>
+    <div class="abs" style="left:96px;right:96px;top:640px;display:flex;flex-direction:column;gap:120px">
+      <div class="step a up" data-d=".3"><div class="n">01</div><div><h3>Cleanse &amp; Peel</h3><p>Gently lifts dead skin and<br>opens up congested pores.</p></div></div>
+      <div class="step a up" data-d="1.9"><div class="n">02</div><div><h3>Extract &amp; Hydrate</h3><p>Painless vortex suction clears<br>pores while serums flood in.</p></div></div>
+      <div class="step a up" data-d="3.5"><div class="n">03</div><div><h3>Fuse &amp; Protect</h3><p>Antioxidants and peptides<br>leave skin plump and glassy.</p></div></div>
+    </div>
+  </section>
+
+  <!-- C · benefits -->
+  <section class="scene" data-in="9.8" data-out="12.6">
+    <div class="abs center" style="left:60px;right:60px;top:470px">
+      <h2 class="h1 words" data-d="0" style="font-size:120px">Zero downtime.<br><i>All</i> the glow.</h2>
+    </div>
+    <div class="abs" style="left:0;right:0;top:860px;height:700px">
+      <div class="badge abs a pop" data-d=".6" style="left:110px;top:0"><b>30</b><span>minutes</span></div>
+      <div class="badge abs a pop" data-d=".85" style="left:670px;top:120px"><b>0</b><span>downtime</span></div>
+      <div class="badge abs a pop" data-d="1.1" style="left:390px;top:360px"><b style="font-size:84px">All</b><span>skin types</span></div>
+    </div>
+  </section>
+
+  <!-- D · CTA -->
+  <section class="scene" data-in="12.6" data-out="15">
+    <div class="abs center" style="left:200px;top:400px;width:680px;height:980px">
+      <div class="arch a blurin" data-d="0" style="width:680px;height:980px;background:radial-gradient(circle at 50% 35%,#fff,#F1D6C9 60%,#DDB2A1)"></div>
+    </div>
+    <div class="abs center" style="left:96px;right:96px;top:560px">
+      <div class="eyebrow a fade" data-d=".2" style="color:var(--clay)">New clients</div>
+      <div class="serif a up" data-d=".35" style="font-size:96px;line-height:1;margin-top:34px;color:var(--cocoa)">First HydraFacial</div>
+      <div class="serif a pop" data-d=".6" style="font-size:250px;line-height:1;color:var(--cocoa);font-weight:500">$149</div>
+      <div class="a fade" data-d=".8" style="margin-top:26px;font-size:30px;color:#7A5A50;letter-spacing:.06em">reg. $199 · this month only</div>
+      <div class="btn shimmer a up" data-d="1" style="margin-top:150px;background:var(--cocoa);color:var(--cream)">Book via link in bio <span style="font-size:40px">→</span></div>
+    </div>
+  </section>
+  <div class="grain"></div>
+</div>
+<script src="engine.js"></script>
+</body></html>

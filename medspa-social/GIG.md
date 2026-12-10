@@ -8,7 +8,9 @@ All samples use **Solène Med Spa**, a fictional brand made up for this portfoli
 |---|---|---|
 | `fiverr/gig-video.mp4` | 1920×1080, 65 s, upbeat R&B beat | **Gig video**: all 6 pieces, cut to the beat, ends on ORDER NOW (Fiverr allows up to 75 s) |
 | `fiverr/gig-video-calm.mp4` | 1920×1080, 32 s | Backup: calmer version |
-| `fiverr/gig-thumbnail-1.png`, `gig-thumbnail-2.png` | 1280×769 | **Gig images** (#1 is the main thumbnail) |
+| `fiverr/gig-image-main-dark.png` | 1280×769 | **Main gig image** (use as image #1) |
+| `fiverr/gig-image-light.png` | 1280×769 | Light alternative |
+| `fiverr/gig-thumbnail-1.png`, `gig-thumbnail-2.png` | 1280×769 | Extra gig images (#2 and #3) |
 | `reels/spa-facial-treatment.mp4` | 1080×1920, 21 s, music | **Real footage:** full facial, step by step |
 | `reels/spa-massage.mp4` | 1080×1920, 17 s, music | **Real footage:** massage therapy |
 | `reels/spa-nail-studio.mp4` | 1080×1920, 15 s, music | **Real footage:** manicure / nail studio |

@@ -10,6 +10,7 @@ Each design is a plain HTML file in `src/`. Change any text, price or colour the
 node render.js video src/reel-hydrafacial.html output/reels/reel-hydrafacial.mp4
 node render.js slides src/carousel-which-facial.html output/carousels/which-facial
 node render.js video "src/carousel-preview.html?dir=../output/carousels/which-facial&n=6" output/carousels/carousel-which-facial-preview.mp4
+python3 footage_reels.py build   # real-footage spa Reels (clips listed in CREDITS.md, downloaded to build/clips)
 ./build.sh   # rebuilds the gig video and thumbnails from the reels and carousels
 ```
 

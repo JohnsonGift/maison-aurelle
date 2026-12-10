@@ -1,6 +1,6 @@
 # Fiverr gig kit: Med Spa Instagram Reels & Carousels
 
-All samples use **Solène Med Spa**, a fictional brand made up for this portfolio. The prices, offers and dates in the samples are placeholders.
+All samples use **Solène Med Spa**, a fictional brand made up for this portfolio. The prices, offers and dates in the samples are placeholders. The real treatment footage is royalty-free stock licensed for commercial use; see [CREDITS.md](CREDITS.md).
 
 ## What's in `output/`
 
@@ -8,14 +8,20 @@ All samples use **Solène Med Spa**, a fictional brand made up for this portfoli
 |---|---|---|
 | `fiverr/gig-video.mp4` | 1920×1080, 32 s | **Gig video** (Fiverr allows up to 75 s) |
 | `fiverr/gig-thumbnail-1.png`, `gig-thumbnail-2.png` | 1280×769 | **Gig images** (#1 is the main thumbnail) |
-| `reels/reel-hydrafacial.mp4` | 1080×1920, 15 s | Portfolio sample: treatment explainer + offer |
+| `reels/spa-facial-treatment.mp4` | 1080×1920, 21 s, music | **Real footage:** full facial, step by step |
+| `reels/spa-massage.mp4` | 1080×1920, 17 s, music | **Real footage:** massage therapy |
+| `reels/spa-nail-studio.mp4` | 1080×1920, 15 s, music | **Real footage:** manicure / nail studio |
+| `reels/spa-glow-tech.mp4` | 1080×1920, 17 s, music | **Real footage:** LED, laser, microcurrent |
+| `reels/spa-skincare-routine.mp4` | 1080×1920, 17 s, music | **Real footage:** at-home skincare tips |
+| `carousels/first-facial/slide-01…06.png` + preview | 1080×1350 | **Photo carousel:** "Your first facial: what to expect" |
+| `reels/reel-hydrafacial.mp4` | 1080×1920, 15 s | Motion-graphics sample: treatment explainer + offer |
 | `reels/reel-botox-myths.mp4` | 1080×1920, 17 s | Portfolio sample: myth vs fact education |
 | `reels/reel-holiday-glow.mp4` | 1080×1920, 15 s | Portfolio sample: seasonal promo |
 | `carousels/which-facial/slide-01…06.png` | 1080×1350 | Portfolio sample: "Which facial is right for you?" |
 | `carousels/lip-filler/slide-01…06.png` | 1080×1350 | Portfolio sample: lip filler aftercare |
 | `carousels/carousel-*-preview.mp4` | 1080×1350, 14 s | Animated swipe-through of each carousel |
 
-The reels keep all text inside Instagram's safe zones, so the caption and buttons never cover it. They are silent: add trending audio inside Instagram, or add royalty-free music in CapCut before you upload them to Fiverr.
+The reels keep all text inside Instagram's safe zones, so the caption and buttons never cover it. The footage Reels and the gig video include licensed background music; the three motion-graphics reels are silent.
 
 ---
 
@@ -33,15 +39,16 @@ Video & Animation → Social Media Videos (or Graphics & Design → Social Media
 
 ## Search tags (5)
 
-`med spa` · `instagram reels` · `carousel design` · `aesthetic clinic` · `skincare social media`
+`med spa` · `spa reels` · `instagram reels` · `carousel design` · `beauty salon`
 
 ## Description (fits Fiverr's 1,200-character limit)
 
 > **Is your med spa's Instagram feed booking clients, or just posting?**
 >
-> I design luxury, on-brand **Instagram Reels and Carousels** for med spas, aesthetic clinics, injectors and skincare studios. Every post looks premium and is built to stop the scroll.
+> I create luxury, on-brand **Instagram Reels and Carousels** for med spas, day spas, nail studios, massage therapists and skincare clinics. I edit your real treatment footage (or premium stock) into Reels that show clients exactly what their visit feels like.
 >
 > **What you get:**
+> ✦ Treatment Reels from real footage: facials, massage, nails and more
 > ✦ Animated Reels (9:16) with strong first-second hooks
 > ✦ Save-worthy Carousel posts (4:5) that educate and convert
 > ✦ Your brand colours, fonts and logo on every post
@@ -49,7 +56,7 @@ Video & Animation → Social Media Videos (or Graphics & Design → Social Media
 > ✦ Ready-to-post captions with hashtags and a clear call to action
 > ✦ HD MP4 and PNG files, ready to upload
 >
-> **Content I create:** treatment explainers (HydraFacial, Botox, fillers, peels, microneedling, laser), myth vs fact posts, aftercare guides, promos and seasonal offers, before and after layouts, FAQs and client tips.
+> **Content I create:** step-by-step treatment videos (facials, massage, manicures, pedicures, LED and laser), treatment explainers (HydraFacial, Botox, fillers, peels), myth vs fact posts, aftercare guides, promos and seasonal offers, FAQs and client tips.
 >
 > I understand medical aesthetics, so your content stays accurate and professional, with no over-the-top claims.
 >
@@ -81,11 +88,11 @@ Video & Animation → Social Media Videos (or Graphics & Design → Social Media
 
 ## FAQ
 
-**Can you use my own photos and videos?** Yes. Upload them and I'll build them into the designs. If you don't have any, I'll use typographic and illustrative designs like the samples.
+**Can you use my own photos and videos?** Yes, and that works best. Film your treatments on your phone (vertical, good light, 5–10 seconds per step) and I'll edit them into polished Reels. If you don't have footage, I'll use licensed stock footage or motion graphics.
 
 **Do you write the text?** Yes. I write the on-screen copy and captions. You approve everything before I deliver.
 
-**Is music included?** Reels are delivered without music so you can add trending audio inside Instagram, which helps reach. I can add royalty-free music as an extra.
+**Is music included?** Yes, with licensed royalty-free background music. Tell me if you'd rather add a trending sound inside Instagram yourself, and I'll deliver a silent version too.
 
 **Will it match my brand?** Every design uses your colours, fonts and logo. The samples use a fictional brand called "Solène".
 

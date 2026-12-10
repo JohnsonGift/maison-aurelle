@@ -45,7 +45,8 @@ Allowed for social media posts and online ads. Not allowed for TV/radio broadcas
 
 - "Serene View" by Arulo: calm reels
 - "Lo-Fi 02" by Lily J: nail studio and glow-tech reels
-- "Serene Moments" by Ahjay Stelino: Fiverr gig video
+- "Island Beat" by Arulo: main Fiverr gig video (upbeat R&B)
+- "Serene Moments" by Ahjay Stelino: calm backup gig video
 
 ## For client work
 

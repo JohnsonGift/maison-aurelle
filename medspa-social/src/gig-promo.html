@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="../build/frames/counts.js"></script>
+<style>
+/* 104 BPM: beat = .5769s, bar = 2.3077s. Every cut lands on a bar line. */
+.stage{width:1920px;height:1080px;background:#1A100D;color:var(--cream)}
+.k{font-family:'Jost';font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.gold{background:linear-gradient(100deg,#C69B5E,#F6E3B9 45%,#D4AC6E 60%,#F6E3B9 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone{position:absolute;border-radius:60px;background:#120B09;padding:14px;box-shadow:0 60px 140px rgba(0,0,0,.55),0 0 0 2px rgba(231,207,162,.35)}
+.phone img{display:block;width:100%;height:100%;border-radius:47px;object-fit:cover}
+.phone::before{content:"";position:absolute;left:50%;top:28px;width:116px;height:32px;border-radius:20px;background:#120B09;transform:translateX(-50%);z-index:2}
+.post{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 60px 140px rgba(0,0,0,.55),0 0 0 2px rgba(231,207,162,.35)}
+.post img{display:block;width:100%;height:100%;object-fit:cover}
+.chip{display:flex;align-items:center;gap:18px;padding:22px 30px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(231,207,162,.45);font-size:30px;font-weight:500;letter-spacing:.02em;backdrop-filter:blur(6px);white-space:nowrap}
+.chip b{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1A100D;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.num{font-family:'Cormorant';font-style:italic;font-size:120px;line-height:.8;color:var(--gold)}
+.lab{font-size:24px;letter-spacing:.4em;text-transform:uppercase;font-weight:600;color:var(--gold-lt)}
+.flash{position:absolute;inset:0;background:#FFF4E6;pointer-events:none;opacity:0}
+.bg1{background:radial-gradient(circle at 50% 50%,#3D2620,#1A100D 70%)}
+.bg2{background:radial-gradient(circle at 50% 50%,#5A2A2C,#24100F 70%)}
+.bg3{background:radial-gradient(circle at 50% 50%,#2F3A2B,#141A12 70%)}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(231,207,162,.25)}
+.tick{display:flex;align-items:center;gap:30px;font-size:54px;font-weight:600;padding:26px 0;border-bottom:1.5px solid rgba(231,207,162,.2)}
+.tick b{width:70px;height:70px;border-radius:50%;background:var(--gold);color:#1A100D;display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+.cta{display:inline-flex;align-items:center;gap:30px;padding:40px 90px;border-radius:999px;background:linear-gradient(100deg,#C69B5E,#F6E3B9,#C69B5E);color:#1A100D;font-family:'Jost';font-weight:800;font-size:64px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 30px 90px rgba(198,155,94,.45)}
+</style></head>
+<body data-duration="64.62">
+<div class="stage">
+
+  <!-- 1 · HOOK (bars 0-2): footage flashes on every beat + kinetic words -->
+  <section class="scene" data-in="0" data-out="4.615" data-fade=".12">
+    <img id="hookimg" class="full" src="../build/hook/h1.jpg">
+    <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(20,10,8,.82),rgba(20,10,8,.35) 60%,rgba(20,10,8,.1))"></div>
+    <div class="abs" style="left:130px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+      <div class="lab" style="margin-bottom:30px">Spa owners, listen up</div>
+      <div id="hookword" class="k" style="font-size:230px">YOUR SPA</div>
+    </div>
+  </section>
+
+  <!-- 2 · PROMISE (bar 2-3) -->
+  <section class="scene bg1" data-in="4.615" data-out="6.923" data-fade=".12">
+    <div class="abs center" style="inset:0">
+      <div class="lab a fade" data-d="0">Instagram Reels &amp; Carousels for spas</div>
+      <div class="k a pop" data-d=".1" style="font-size:150px;margin-top:34px">Content that <span class="gold">books</span><br>appointments</div>
+    </div>
+  </section>
+
+  <!-- 3-8 · SIX SHOWCASES (3 bars each) -->
+  <section class="scene bg1" data-in="6.923" data-out="13.846" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">01</div><div class="k a left" data-d=".12" style="font-size:118px;margin-top:20px">Facial</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">treatment Reels</div></div>
+    <div class="phone beat a up" data-d="0" style="left:725px;top:95px;width:470px;height:890px"><img data-reel="spa-facial-treatment" data-t0="6.923"></div>
+    <div class="abs" style="left:1290px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Step-by-step storytelling</div><div class="chip a right" data-d="1.15"><b>✓</b>Real treatment footage</div><div class="chip a right" data-d="1.73"><b>✓</b>Your brand, your prices</div></div>
+  </section>
+
+  <section class="scene bg2" data-in="13.846" data-out="20.769" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">02</div><div class="k a left" data-d=".12" style="font-size:118px;margin-top:20px">Massage</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">that sells the feeling</div></div>
+    <div class="phone beat a up" data-d="0" style="left:725px;top:95px;width:470px;height:890px"><img data-reel="spa-massage" data-t0="13.846"></div>
+    <div class="abs" style="left:1290px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Hooks in the first second</div><div class="chip a right" data-d="1.15"><b>✓</b>Luxe, calming vibe</div><div class="chip a right" data-d="1.73"><b>✓</b>Licensed music included</div></div>
+  </section>
+
+  <section class="scene bg1" data-in="20.769" data-out="27.692" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">03</div><div class="k a left" data-d=".12" style="font-size:118px;margin-top:20px">Nails</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">fresh set, fresh content</div></div>
+    <div class="phone beat a up" data-d="0" style="left:725px;top:95px;width:470px;height:890px"><img data-reel="spa-nail-studio" data-t0="20.769"></div>
+    <div class="abs" style="left:1290px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Fast, satisfying edits</div><div class="chip a right" data-d="1.15"><b>✓</b>Made for Reels &amp; TikTok</div><div class="chip a right" data-d="1.73"><b>✓</b>Offers that convert</div></div>
+  </section>
+
+  <section class="scene bg3" data-in="27.692" data-out="34.615" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">04</div><div class="k a left" data-d=".12" style="font-size:118px;margin-top:20px">Skin tech</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">LED · laser · microcurrent</div></div>
+    <div class="phone beat a up" data-d="0" style="left:725px;top:95px;width:470px;height:890px"><img data-reel="spa-glow-tech" data-t0="27.692"></div>
+    <div class="abs" style="left:1290px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Educate, then convert</div><div class="chip a right" data-d="1.15"><b>✓</b>Accurate, compliant copy</div><div class="chip a right" data-d="1.73"><b>✓</b>Premium look</div></div>
+  </section>
+
+  <section class="scene bg2" data-in="34.615" data-out="41.538" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">05</div><div class="k a left" data-d=".12" style="font-size:118px;margin-top:20px">Skin tips</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">that get saved &amp; shared</div></div>
+    <div class="phone beat a up" data-d="0" style="left:725px;top:95px;width:470px;height:890px"><img data-reel="spa-skincare-routine" data-t0="34.615"></div>
+    <div class="abs" style="left:1290px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Builds trust fast</div><div class="chip a right" data-d="1.15"><b>✓</b>Boosts saves &amp; shares</div><div class="chip a right" data-d="1.73"><b>✓</b>Brings clients back</div></div>
+  </section>
+
+  <section class="scene bg1" data-in="41.538" data-out="48.462" data-fade=".12">
+    <div class="ring spin" style="width:1100px;height:1100px;left:410px;top:-10px;border-style:dashed"></div>
+    <div class="abs" style="left:110px;top:300px;width:560px"><div class="num a left" data-d="0">06</div><div class="k a left" data-d=".12" style="font-size:92px;margin-top:20px">Carousels</div><div class="serif a fade" data-d=".3" style="font-size:54px;font-style:italic;color:var(--gold-lt);margin-top:16px">swipe-worthy posts</div></div>
+    <div class="post beat a up" data-d="0" style="left:690px;top:165px;width:640px;height:800px"><img data-reel="carousel-first-facial" data-t0="41.538"></div>
+    <div class="abs" style="left:1390px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+      <div class="chip a right" data-d=".58"><b>✓</b>Photo &amp; design posts</div><div class="chip a right" data-d="1.15"><b>✓</b>Your treatments, explained</div><div class="chip a right" data-d="1.73"><b>✓</b>Ready to post</div></div>
+  </section>
+
+  <!-- 9 · MONTAGE (bars 21-23): all six at once -->
+  <section class="scene" data-in="48.462" data-out="53.077" data-fade=".12" style="background:#1A100D">
+    <div class="abs center" style="left:0;right:0;top:60px"><div class="k a pop" data-d="0" style="font-size:96px">6 formats. <span class="gold">1 creator.</span></div></div>
+    <div class="phone a up" data-d=".00" style="left:70px;top:250px;width:270px;height:500px;padding:9px;border-radius:36px"><img data-reel="spa-facial-treatment" data-t0="45.5" style="border-radius:28px"></div>
+    <div class="phone a up" data-d=".10" style="left:370px;top:300px;width:270px;height:500px;padding:9px;border-radius:36px"><img data-reel="spa-massage" data-t0="44" style="border-radius:28px"></div>
+    <div class="phone a up" data-d=".20" style="left:670px;top:250px;width:270px;height:500px;padding:9px;border-radius:36px"><img data-reel="spa-nail-studio" data-t0="44.5" style="border-radius:28px"></div>
+    <div class="phone a up" data-d=".30" style="left:970px;top:300px;width:270px;height:500px;padding:9px;border-radius:36px"><img data-reel="spa-glow-tech" data-t0="44" style="border-radius:28px"></div>
+    <div class="phone a up" data-d=".40" style="left:1270px;top:250px;width:270px;height:500px;padding:9px;border-radius:36px"><img data-reel="spa-skincare-routine" data-t0="44.5" style="border-radius:28px"></div>
+    <div class="post a up" data-d=".50" style="left:1570px;top:340px;width:290px;height:362px;border-radius:16px"><img data-reel="carousel-first-facial" data-t0="47"></div>
+    <div class="abs center" style="left:0;right:0;top:880px"><div class="serif a fade" data-d=".6" style="font-size:64px;font-style:italic;color:var(--gold-lt)">Zero stress for you.</div></div>
+  </section>
+
+  <!-- 10 · WHAT YOU GET (bars 23-25.5) -->
+  <section class="scene bg1" data-in="53.077" data-out="58.846" data-fade=".12">
+    <div class="abs" style="left:150px;top:130px;width:700px">
+      <div class="lab a fade" data-d="0">Every order includes</div>
+      <div class="k a up" data-d=".05" style="font-size:120px;margin-top:26px">What you<br><span class="gold">get</span></div>
+    </div>
+    <div class="abs" style="left:900px;right:150px;top:170px">
+      <div class="tick a right" data-d=".58"><b>✓</b>Reels from your footage</div>
+      <div class="tick a right" data-d="1.73"><b>✓</b>Carousels that get saved</div>
+      <div class="tick a right" data-d="2.88"><b>✓</b>Captions + hashtags</div>
+      <div class="tick a right" data-d="4.04" style="border:none"><b>✓</b>Fast delivery, HD files</div>
+    </div>
+  </section>
+
+  <!-- 11 · ORDER NOW (bars 25.5-28) -->
+  <section class="scene" data-in="58.846" data-out="64.62" data-fade=".12" style="background:radial-gradient(circle at 50% 45%,#4A2C24,#1A100D 70%)">
+    <img class="full" src="../build/hook/h4.jpg" style="opacity:.18;filter:blur(6px)">
+    <div class="ring spin" style="width:1300px;height:1300px;left:310px;top:-110px;border-style:dashed"></div>
+    <div class="abs center" style="inset:0">
+      <div class="lab a fade" data-d="0">Ready to fill your appointment book?</div>
+      <div class="k gold beat2 a pop" data-d=".1" style="font-size:250px;margin-top:30px">Order now</div>
+      <div class="serif a fade" data-d=".6" style="font-size:64px;font-style:italic;margin-top:24px">Let’s make your spa the one everyone books.</div>
+      <div class="cta beat a up" data-d="1.15" style="margin-top:60px">Order me now <span style="font-size:70px">→</span></div>
+    </div>
+  </section>
+
+  <div id="flash" class="flash"></div>
+  <div class="grain" style="opacity:.06;mix-blend-mode:screen"></div>
+</div>
+<script>
+const BEAT = 60 / 104, BAR = BEAT * 4, FPS = 30;
+const cuts = [0, 4.615, 6.923, 13.846, 20.769, 27.692, 34.615, 41.538, 48.462, 53.077, 58.846];
+const hookWords = ['YOUR SPA', 'YOUR SPA', 'DESERVES', 'DESERVES', 'TO GO', 'TO GO', 'VIRAL', 'VIRAL'];
+const imgs = [...document.querySelectorAll('img[data-reel]')];
+const hookImg = document.getElementById('hookimg'), hookWord = document.getElementById('hookword'), flash = document.getElementById('flash');
+const decode = el => el.decode().catch(() => {});
+window.onSeek = t => {
+  const waits = [];
+  // footage inside phones: play each reel from its own start
+  for (const im of imgs) {
+    const sec = im.closest('section'), tin = +sec.dataset.in - .2, tout = +sec.dataset.out + .2;
+    if (t < tin || t > tout) continue;
+    const name = im.dataset.reel, n = window.__counts[name];
+    const idx = Math.min(n - 1, Math.max(0, Math.floor((t - +im.dataset.t0) * FPS)));
+    const src = `../build/frames/${name}/${String(idx + 1).padStart(4, '0')}.jpg`;
+    if (!im.src.endsWith(src.slice(2))) { im.src = src; waits.push(decode(im)); }
+  }
+  // hook: new image + word on every beat
+  if (t < 4.7) {
+    const b = Math.min(7, Math.floor(t / BEAT)), ph = (t - b * BEAT) / BEAT;
+    const src = `../build/hook/h${b + 1}.jpg`;
+    if (!hookImg.src.endsWith(src.slice(2))) { hookImg.src = src; waits.push(decode(hookImg)); }
+    hookWord.textContent = hookWords[b];
+    hookWord.style.transform = `scale(${1 + .12 * Math.exp(-ph * 9)})`;
+    hookWord.style.transformOrigin = 'left center';
+    hookImg.style.transform = `scale(${1.08 - .04 * ph})`;
+  }
+  // beat pulse on phones / CTA
+  const ph = ((t % BEAT) + BEAT) % BEAT / BEAT, pulse = Math.exp(-ph * 7);
+  document.querySelectorAll('.beat').forEach(el => el.style.scale = 1 + .018 * pulse);
+  document.querySelectorAll('.beat2').forEach(el => el.style.scale = 1 + .05 * pulse);
+  // white flash on every section cut
+  let f = 0;
+  for (const c of cuts) { const d = t - c; if (d >= 0 && d < .25) f = Math.max(f, .55 * (1 - d / .25)); }
+  flash.style.opacity = f;
+  return Promise.all(waits);
+};
+window.__ready = Promise.all([...document.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+</script>
+<script src="engine.js"></script>
+</body></html>

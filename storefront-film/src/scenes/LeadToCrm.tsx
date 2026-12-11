@@ -1,96 +1,146 @@
 import React from 'react';
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {color, ease, radius, type} from '../brand/tokens';
 import {Backdrop} from '../components/Backdrop';
+import {Burst} from '../components/Burst';
 import {Caption} from '../components/Caption';
 import {Chip} from '../components/Chip';
 import {Connector} from '../components/Connector';
 import {ContentCard} from '../components/ContentCard';
 import {CrmPanel, CRM_ROW_H} from '../components/CrmPanel';
+import {Cursor} from '../components/Cursor';
 import {EnquiryForm} from '../components/EnquiryForm';
+import {MotionBlur} from '../components/MotionBlur';
 import {At} from '../lib/layout';
 import {cubic, lerp, Pt, sCurve, tween} from '../lib/anim';
 import {sample} from '../storyboard/sample';
 
-const LISTING: Pt = {x: 470, y: 610};
-const FORM: Pt = {x: 880, y: 610};
-const CRM_LEFT = 1140;
-const CRM_TOP = 360;
-const CRM_W = 620;
+const LISTING: Pt = {x: 430, y: 590};
+const BUTTON: Pt = {x: 430, y: 800};
+const FORM: Pt = {x: 880, y: 600};
+const MSG: Pt = {x: 840, y: 650};
+const SEND: Pt = {x: 880, y: 772};
+const CRM_LEFT = 1200, CRM_TOP = 330, CRM_W = 600;
 const ROW_Y = CRM_TOP + 64 + 25 + CRM_ROW_H / 2;
-const DOCK: Pt = {x: CRM_LEFT + 150, y: ROW_Y};
+const DOCK: Pt = {x: CRM_LEFT + 170, y: ROW_Y};
 
-/** A buyer enquiry becomes a lead and travels into the CRM. 245f. */
+/** Keyframed cursor path: [frame, x, y][] with eased segments. */
+const path = (frame: number, keys: [number, number, number][]): Pt => {
+  const fs = keys.map((k) => k[0]);
+  const opts = {easing: ease.inOut, extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+  let i = 0;
+  while (i < keys.length - 2 && frame > keys[i + 1][0]) i++;
+  const [f0, x0, y0] = keys[i];
+  const [f1, x1, y1] = keys[i + 1];
+  void fs;
+  return {x: interpolate(frame, [f0, f1], [x0, x1], opts), y: interpolate(frame, [f0, f1], [y0, y1], opts)};
+};
+
+/** A buyer requests a quote; the enquiry becomes a lead and flies into the CRM. 245f. */
 export const LeadToCrm: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const c = sample.copy;
 
-  const camIn = tween(frame, 0, 34, 0, 1, ease.out);
-  const listing = tween(frame, 6, 26);
-  const crm = tween(frame, 18, 30);
-  const enquirePress = tween(frame, 28, 10, 0, 1, ease.inOut);
-  const formIn = tween(frame, 36, 30);
-  const fill = tween(frame, 56, 42, 0, 1, (t) => t);
-  const press = tween(frame, 100, 10, 0, 1, ease.inOut);
-  const collapse = tween(frame, 110, 14, 0, 1, ease.in);
-  const chipIn = tween(frame, 114, 14);
-  const draw = tween(frame, 116, 26, 0, 1, ease.inOut);
-  const travel = tween(frame, 128, 36, 0, 1, ease.inOut);
-  const chipOut = tween(frame, 160, 8, 0, 1, ease.in);
-  const lineOut = tween(frame, 172, 20, 0, 1, ease.in);
-  const incoming = tween(frame, 160, 20, 0, 1, ease.out);
-  const highlight = 1 - tween(frame, 192, 26, 0, 0.8, ease.inOut);
-  const done = spring({frame: frame - 180, fps, config: {damping: 14, stiffness: 170, mass: 0.6}});
+  const camIn = tween(frame, 0, 30, 0, 1, ease.out);
+  const btnPress = tween(frame, 36, 8, 0, 1, ease.inOut);
+  const formIn = tween(frame, 42, 26);
+  const autofill = tween(frame, 62, 12, 0, 1, (t) => t);
+  const typedN = Math.max(0, Math.min(c.formMessage.length, Math.floor((frame - 76) * 1.05)));
+  const typing = frame >= 74 && frame < 136;
+  const press = tween(frame, 132, 8, 0, 1, ease.inOut);
+  const collapse = tween(frame, 140, 12, 0, 1, ease.in);
+  const chipIn = tween(frame, 142, 10);
+  const draw = tween(frame, 144, 22, 0, 1, ease.inOut);
+  const travelStart = 150, travelDur = 30;
+  const travel = tween(frame, travelStart, travelDur, 0, 1, ease.inOut);
+  const travelPrev = tween(frame - 1, travelStart, travelDur, 0, 1, ease.inOut);
+  const chipOut = tween(frame, 178, 8, 0, 1, ease.in);
+  const lineOut = tween(frame, 186, 18, 0, 1, ease.in);
+  const incoming = tween(frame, 176, 18, 0, 1, ease.out);
+  const highlight = 1 - tween(frame, 206, 26, 0, 0.8, ease.inOut);
+  const done = spring({frame: frame - 200, fps, config: {damping: 14, stiffness: 170, mass: 0.6}});
+  const tilt = lerp(-16, -5, tween(frame, 0, 120, 0, 1, ease.out)) + tween(frame, 120, 100, 0, 5, ease.inOut);
 
-  const curve = sCurve(FORM, DOCK, 0.6);
+  const curve = sCurve(FORM, DOCK, 0.55);
   const chipPos = cubic(...curve, travel);
+  const prevPos = cubic(...curve, travelPrev);
+  const speed = Math.hypot(chipPos.x - prevPos.x, chipPos.y - prevPos.y);
+
+  const buyer = path(frame, [
+    [6, 140, 1080],
+    [32, BUTTON.x + 30, BUTTON.y + 6],
+    [50, BUTTON.x + 40, BUTTON.y + 10],
+    [70, MSG.x + 120, MSG.y + 20],
+    [118, MSG.x + 130, MSG.y + 30],
+    [130, SEND.x + 40, SEND.y + 6],
+    [160, SEND.x + 20, SEND.y + 60],
+  ]);
+  const buyerPress = frame >= 36 && frame < 48 ? (frame - 36) / 12 : frame >= 132 && frame < 144 ? (frame - 132) / 12 : 0;
+  const buyerOpacity = tween(frame, 6, 10) * (1 - tween(frame, 150, 14));
+
+  const team = path(frame, [
+    [186, 1980, 980],
+    [212, CRM_LEFT + 440, ROW_Y + 18],
+    [245, CRM_LEFT + 450, ROW_Y + 22],
+  ]);
+  const teamOpacity = tween(frame, 186, 10);
 
   return (
-    <AbsoluteFill style={{opacity: camIn, transform: `scale(${lerp(1.12, 1, camIn)})`}}>
+    <AbsoluteFill style={{opacity: camIn, transform: `scale(${lerp(1.18, 1, camIn)})`, filter: camIn < 0.98 ? `blur(${(1 - camIn) * 14}px)` : undefined}}>
       <Backdrop />
 
-      <AbsoluteFill style={{alignItems: 'center', top: 140}}>
-        <Caption text={c.leadLine1} start={12} exitAt={112} variant="caption" />
+      <AbsoluteFill style={{alignItems: 'center', top: 130}}>
+        <Caption text={c.leadLine1} start={10} exitAt={136} variant="caption" />
       </AbsoluteFill>
-      <AbsoluteFill style={{alignItems: 'center', top: 140}}>
-        <Caption text={c.leadLine2} start={128} variant="caption" />
+      <AbsoluteFill style={{alignItems: 'center', top: 130}}>
+        <Caption text={c.leadLine2} start={150} variant="caption" maxWidth={1500} />
       </AbsoluteFill>
+      <Burst x={1330} y={175} t={frame - 172} />
 
       {/* Listing */}
-      <At x={LISTING.x} y={LISTING.y + (1 - listing) * 40} style={{opacity: listing}}>
+      <At x={LISTING.x} y={LISTING.y}>
         <ContentCard kind="product" width={330} />
-        <div style={{...type.label, position: 'absolute', left: 18, bottom: -70, padding: '12px 22px', borderRadius: radius.chip, border: `1.5px solid ${color.ink}`, background: enquirePress > 0.5 ? color.ink : color.white, color: enquirePress > 0.5 ? color.white : color.ink, transform: `scale(${1 - 0.06 * Math.sin(Math.PI * enquirePress)})`}}>
-          Enquire
+      </At>
+      <At x={BUTTON.x} y={BUTTON.y}>
+        <div style={{...type.label, padding: '14px 26px', borderRadius: radius.chip, border: `1.5px solid ${color.ink}`, background: btnPress > 0.5 ? color.ink : color.white, color: btnPress > 0.5 ? color.white : color.ink, transform: `scale(${1 - 0.06 * Math.sin(Math.PI * btnPress)})`, whiteSpace: 'nowrap'}}>
+          {c.listingButton}
         </div>
       </At>
 
-      {/* Connector + travelling lead */}
+      {/* Connector */}
       <svg width={1920} height={1080} style={{position: 'absolute', opacity: 1 - lineOut}}>
-        <Connector from={FORM} to={DOCK} progress={draw} tension={0.6} dashed={false} />
+        <Connector from={FORM} to={DOCK} progress={draw} tension={0.55} />
       </svg>
 
-      {/* CRM */}
-      <div style={{position: 'absolute', left: CRM_LEFT, top: CRM_TOP + (1 - crm) * 40, opacity: crm}}>
-        <CrmPanel width={CRM_W} title={c.crmTitle} incoming={incoming} highlight={highlight} rowLabel={c.leadChip} />
-        <div style={{position: 'absolute', right: -24, top: -26, transform: `scale(${done})`, opacity: Math.min(1, done)}}>
+      {/* CRM with a gentle perspective tilt */}
+      <div style={{position: 'absolute', left: CRM_LEFT, top: CRM_TOP, perspective: 1600}}>
+        <div style={{transform: `rotateY(${tilt}deg)`, transformOrigin: '0% 50%'}}>
+          <CrmPanel width={CRM_W} title={c.crmTitle} incoming={incoming} highlight={highlight} rowLabel={c.crmRow} />
+        </div>
+        <div style={{position: 'absolute', right: -20, top: -26, transform: `scale(${done})`, opacity: Math.min(1, done)}}>
           <Chip text={c.crmDone} icon="check" inverted />
         </div>
       </div>
 
-      {/* Enquiry form: slides out from listing, fills, collapses */}
+      {/* Enquiry form */}
       <At
         x={lerp(LISTING.x, FORM.x, formIn)}
         y={FORM.y}
-        style={{opacity: formIn * (1 - collapse), transform: `translate(-50%,-50%) scale(${lerp(0.9, 1, formIn) * lerp(1, 0.35, collapse)})`, zIndex: 2}}
+        style={{opacity: formIn * (1 - collapse), transform: `translate(-50%,-50%) scale(${lerp(0.88, 1, formIn) * lerp(1, 0.3, collapse)})`, zIndex: 5}}
       >
-        <EnquiryForm fields={c.formFields} button={c.formButton} fill={fill} press={press} />
+        <EnquiryForm labels={c.formLabels} values={c.formValues} typed={c.formMessage.slice(0, typedN)} caret={typing && Math.floor(frame / 8) % 2 === 0} autofill={autofill} press={press} button={c.formButton} />
       </At>
 
-      {/* Lead chip */}
-      <At x={chipPos.x} y={chipPos.y} style={{opacity: chipIn * (1 - chipOut), transform: `translate(-50%,-50%) scale(${lerp(0.7, 1, chipIn) * lerp(1, 0.85, chipOut)})`, zIndex: 3}}>
-        <Chip text={c.leadChip} inverted />
-      </At>
+      {/* Travelling lead with motion blur */}
+      <MotionBlur amount={Math.min(30, speed * 0.9)} style={{zIndex: 6}}>
+        <At x={chipPos.x} y={chipPos.y} style={{opacity: chipIn * (1 - chipOut), transform: `translate(-50%,-50%) scale(${lerp(0.7, 1, chipIn) * lerp(1, 0.85, chipOut)})`}}>
+          <Chip text={c.leadChip} inverted />
+        </At>
+      </MotionBlur>
+
+      <Cursor x={buyer.x} y={buyer.y} name={c.buyerCursor} press={buyerPress} opacity={buyerOpacity} tone="sand" />
+      <Cursor x={team.x} y={team.y} name={c.teamCursor} opacity={teamOpacity} />
     </AbsoluteFill>
   );
 };

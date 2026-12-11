@@ -20,8 +20,8 @@ Web encode and thumbnail commands: see `.claude/skills/feature-film/SKILL.md` §
 ## Structure
 ```
 src/brand/        tokens (colour, type, easing, durations) + font loading
-src/components/   Backdrop, Caption, ContentCard, Connector, Node, Chip, EnquiryForm, CrmPanel
-src/scenes/       OpeningTitle (opening line → title → network → push-in), LeadToCrm
+src/components/   Backdrop, Caption, Cursor, MotionBlur, Burst, ContentCard, Connector, Node, Chip, EnquiryForm, CrmPanel
+src/scenes/       Opening (cycling line) → TitleRing (orbiting cards) → LeadToCrm
 src/storyboard/   copy + timings as data (edit captions here)
 src/compositions/ assembled films and direction clips
 .claude/skills/feature-film/  reusable production skill (master prompt, brand, captions, conventions)

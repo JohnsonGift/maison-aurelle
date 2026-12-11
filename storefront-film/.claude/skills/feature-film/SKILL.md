@@ -47,7 +47,7 @@ project. The brand system and components already exist. **Compose from them. Nev
 | Use case 3 | 30–41 s | Lead → automated follow-up workflow |
 | Use case 4 | 41–52 s | Data → AI tools via API / webhook / MCP |
 | End | 52–60 s | Hub + all nodes lit, summary line, end card |
-Transitions between use cases are **camera pushes into the next node** (see `OpeningTitle` push into CRM).
+Transitions between use cases are **camera pushes into the next node** (see `TitleRing` fly-in and `Opening` whip).
 Write the storyboard as data in `src/storyboard/<film>.ts`: scenes `{from, duration}` and all copy strings.
 
 ## 5. Animation conventions
@@ -60,8 +60,17 @@ Write the storyboard as data in `src/storyboard/<film>.ts`: scenes `{from, durat
 - Directions: `minimal` (tweens, longer holds) vs `energetic` (springs, faster staggers, ink→paper wipe).
   Keep the chosen direction consistent across the whole film.
 
+## 5b. Reference-film techniques (house style)
+- Opening: one short centred serif line on paper; a single italic word **cycles** (blur up/out, blur up/in) while related objects gather around it.
+- People are shown as **named cursors** (`Cursor`: "Buyer", "Sales team"), never as illustrated characters.
+- Title: a **ring of content cards** orbits the title (depth scale, depth-of-field blur, motion blur while spinning), then the camera **flies into** one card.
+- Transitions: **whip pans** with directional motion blur (`MotionBlur`), or zoom-through with blur.
+- Interactions are performed: the cursor clicks (ring pulse), text is **typed** with a caret, buttons press.
+- Emphasised caption words can get a small geometric **burst** (`Burst`).
+- Panels may carry a gentle 3D tilt that settles (`perspective` + `rotateY`).
+
 ## 6. Component library (`src/components`)
-`Backdrop`, `Caption`, `ContentCard (product|article|lead)`, `Connector` (draw-on + travelling pulse),
+`Backdrop`, `Caption`, `Cursor`, `MotionBlur`, `Burst`, `ContentCard (product|article|lead|video|stats|trust)`, `Connector` (draw-on + travelling pulse),
 `Node (site|crm|flow|ai)`, `Chip`, `EnquiryForm`, `CrmPanel`. Helpers: `tween`, `sCurve`, `cubic`, `At`.
 Add a component when a new abstract object is needed (e.g. `WorkflowSteps`, `ApiTerminal`), using tokens only.
 Expected additions for the full film: `EndCard`, `WorkflowSteps`, `ApiPanel`, `WebsiteFrame`.

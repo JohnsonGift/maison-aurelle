@@ -1,7 +1,7 @@
 import React from 'react';
 import {color, font, radius, shadow, type} from '../brand/tokens';
 
-export type CardKind = 'product' | 'article' | 'lead';
+export type CardKind = 'product' | 'article' | 'lead' | 'video' | 'stats' | 'trust';
 
 /** Abstract content card: no screenshots, only geometry. */
 export const ContentCard: React.FC<{
@@ -52,6 +52,29 @@ export const ContentCard: React.FC<{
           <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: 8 * s}}>
             <Bar w="70%" />
             <Bar w="45%" o={0.7} />
+          </div>
+        </div>
+      )}
+      {kind === 'video' && (
+        <div style={{height: 130 * s, borderRadius: 14 * s, background: inverted ? 'rgba(255,255,255,0.14)' : color.stone, display: 'grid', placeItems: 'center'}}>
+          <div style={{width: 46 * s, height: 46 * s, borderRadius: '50%', background: 'rgba(255,255,255,0.85)', display: 'grid', placeItems: 'center'}}>
+            <div style={{width: 0, height: 0, borderTop: `${9 * s}px solid transparent`, borderBottom: `${9 * s}px solid transparent`, borderLeft: `${14 * s}px solid ${color.ink}`, marginLeft: 4 * s}} />
+          </div>
+        </div>
+      )}
+      {kind === 'stats' && (
+        <div style={{display: 'flex', flexDirection: 'column', gap: 8 * s}}>
+          <div style={{fontFamily: font.serif, fontWeight: 300, fontSize: 46 * s, color: fg, lineHeight: 1}}>258</div>
+          <svg width={264 * s} height={60 * s} viewBox="0 0 264 60"><path d="M0 50 C 40 48, 50 30, 90 34 S 150 10, 190 18 S 240 6, 264 4" fill="none" stroke={fg} strokeWidth="2.5" opacity="0.6" /><path d="M0 50 C 40 48, 50 30, 90 34 S 150 10, 190 18 S 240 6, 264 4 V60 H0Z" fill={fg} opacity="0.07" /></svg>
+        </div>
+      )}
+      {kind === 'trust' && (
+        <div style={{display: 'flex', alignItems: 'center', gap: 12 * s}}>
+          <svg width={40 * s} height={44 * s} viewBox="0 0 40 44"><path d="M20 2l16 6v12c0 11-7 18-16 22C11 38 4 31 4 20V8z" fill={fg} opacity="0.9" /><path d="M13 22l5 5 9-10" stroke={bg} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <div style={{display: 'flex', gap: 5 * s}}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <svg key={i} width={20 * s} height={20 * s} viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.8l6-.7z" fill={fg} opacity={0.75} /></svg>
+            ))}
           </div>
         </div>
       )}

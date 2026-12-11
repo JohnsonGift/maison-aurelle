@@ -20,7 +20,7 @@ const BUTTON: Pt = {x: 420, y: 815};
 const FORM: Pt = {x: 820, y: 600};
 const MSG: Pt = {x: 780, y: 660};
 const SEND: Pt = {x: 820, y: 795};
-const CRM_LEFT = 1075, CRM_TOP = 360, CRM_W = 700;
+const CRM_LEFT = 1035, CRM_TOP = 360, CRM_W = 700;
 const COL_W = (CRM_W - PIPE.pad * 2 - PIPE.colGap * 3) / 4;
 const ROW_Y = CRM_TOP + PIPE.header + PIPE.colHead + PIPE.card / 2;
 const DOCK: Pt = {x: CRM_LEFT + PIPE.pad + COL_W / 2, y: ROW_Y};
@@ -43,25 +43,25 @@ export const LeadToCrm: React.FC = () => {
   const {fps} = useVideoConfig();
   const c = sample.copy;
 
-  const camIn = tween(frame, 0, 30, 0, 1, ease.out);
-  const btnPress = tween(frame, 36, 8, 0, 1, ease.inOut);
-  const formIn = tween(frame, 42, 26);
-  const autofill = tween(frame, 62, 12, 0, 1, (t) => t);
-  const typedN = Math.max(0, Math.min(c.formMessage.length, Math.floor((frame - 76) * 1.05)));
-  const typing = frame >= 74 && frame < 136;
-  const press = tween(frame, 132, 8, 0, 1, ease.inOut);
-  const collapse = tween(frame, 140, 12, 0, 1, ease.in);
-  const chipIn = tween(frame, 142, 10);
-  const draw = tween(frame, 144, 22, 0, 1, ease.inOut);
-  const travelStart = 150, travelDur = 30;
+  const camIn = tween(frame, 0, 22, 0, 1, ease.out);
+  const btnPress = tween(frame, 28, 8, 0, 1, ease.inOut);
+  const formIn = tween(frame, 32, 22);
+  const autofill = tween(frame, 46, 8, 0, 1, (t) => t);
+  const typedN = Math.max(0, Math.min(c.formMessage.length, Math.floor(frame - 56)));
+  const typing = frame >= 54 && frame < 94;
+  const press = tween(frame, 92, 8, 0, 1, ease.inOut);
+  const collapse = tween(frame, 98, 10, 0, 1, ease.in);
+  const chipIn = tween(frame, 100, 8);
+  const draw = tween(frame, 100, 18, 0, 1, ease.inOut);
+  const travelStart = 106, travelDur = 32;
   const travel = tween(frame, travelStart, travelDur, 0, 1, ease.inOut);
   const travelPrev = tween(frame - 1, travelStart, travelDur, 0, 1, ease.inOut);
-  const chipOut = tween(frame, 178, 8, 0, 1, ease.in);
-  const lineOut = tween(frame, 186, 18, 0, 1, ease.in);
-  const incoming = tween(frame, 176, 18, 0, 1, ease.out);
-  const highlight = 1 - tween(frame, 206, 26, 0, 0.8, ease.inOut);
-  const done = spring({frame: frame - 200, fps, config: {damping: 14, stiffness: 170, mass: 0.6}});
-  const tilt = lerp(-16, -5, tween(frame, 0, 120, 0, 1, ease.out)) + tween(frame, 120, 100, 0, 5, ease.inOut);
+  const chipOut = tween(frame, 134, 8, 0, 1, ease.in);
+  const lineOut = tween(frame, 142, 16, 0, 1, ease.in);
+  const incoming = tween(frame, 132, 16, 0, 1, ease.out);
+  const highlight = 1 - tween(frame, 170, 26, 0, 0.8, ease.inOut);
+  const done = spring({frame: frame - 150, fps, config: {damping: 14, stiffness: 170, mass: 0.6}});
+  const tilt = lerp(-12, -4, tween(frame, 0, 100, 0, 1, ease.out)) + tween(frame, 100, 100, 0, 4, ease.inOut);
 
   const curve = sCurve(FORM, DOCK, 0.55);
   const chipPos = cubic(...curve, travel);
@@ -69,32 +69,32 @@ export const LeadToCrm: React.FC = () => {
   const speed = Math.hypot(chipPos.x - prevPos.x, chipPos.y - prevPos.y);
 
   const buyer = path(frame, [
-    [6, 140, 1080],
-    [32, BUTTON.x + 30, BUTTON.y + 6],
-    [50, BUTTON.x + 40, BUTTON.y + 10],
-    [70, MSG.x + 120, MSG.y + 20],
-    [118, MSG.x + 130, MSG.y + 30],
-    [130, SEND.x + 40, SEND.y + 6],
-    [160, SEND.x + 20, SEND.y + 60],
+    [4, 140, 1080],
+    [26, BUTTON.x + 30, BUTTON.y + 6],
+    [40, BUTTON.x + 40, BUTTON.y + 10],
+    [54, MSG.x + 120, MSG.y + 20],
+    [82, MSG.x + 130, MSG.y + 30],
+    [90, SEND.x + 40, SEND.y + 6],
+    [120, SEND.x + 20, SEND.y + 60],
   ]);
-  const buyerPress = frame >= 36 && frame < 48 ? (frame - 36) / 12 : frame >= 132 && frame < 144 ? (frame - 132) / 12 : 0;
-  const buyerOpacity = tween(frame, 6, 10) * (1 - tween(frame, 150, 14));
+  const buyerPress = frame >= 28 && frame < 40 ? (frame - 28) / 12 : frame >= 92 && frame < 104 ? (frame - 92) / 12 : 0;
+  const buyerOpacity = tween(frame, 4, 10) * (1 - tween(frame, 110, 14));
 
   const team = path(frame, [
-    [186, 1980, 980],
-    [212, DOCK.x + 50, ROW_Y + 16],
-    [245, DOCK.x + 56, ROW_Y + 20],
+    [140, 1980, 980],
+    [168, DOCK.x + 50, ROW_Y + 16],
+    [210, DOCK.x + 56, ROW_Y + 20],
   ]);
-  const teamOpacity = tween(frame, 186, 10);
+  const teamOpacity = tween(frame, 140, 10);
 
   return (
-    <AbsoluteFill style={{opacity: camIn, transform: `scale(${lerp(1.18, 1, camIn)})`, filter: camIn < 0.98 ? `blur(${(1 - camIn) * 14}px)` : undefined}}>
+    <AbsoluteFill style={{opacity: camIn, transform: `scale(${lerp(1.18, 1, camIn)})`, filter: camIn < 0.95 ? `blur(${(1 - camIn) * 8}px)` : undefined}}>
       <Backdrop />
 
       <AbsoluteFill style={{alignItems: 'center', top: 130}}>
-        <Caption text={c.leadCaption} start={10} variant="caption" maxWidth={1500} pause={{after: c.leadCaptionBreak, frames: 132}} />
+        <Caption text={c.leadCaption} start={10} variant="caption" maxWidth={1500} pause={{after: c.leadCaptionBreak, frames: 88}} />
       </AbsoluteFill>
-      <Burst x={1385} y={178} t={frame - 160} />
+      <Burst x={1385} y={178} t={frame - 116} />
 
       <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '930px 660px'}}>
       {/* Listing */}

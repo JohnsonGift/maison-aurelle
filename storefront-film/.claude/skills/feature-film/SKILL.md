@@ -33,11 +33,12 @@ project. The brand system and components already exist. **Compose from them. Nev
 
 ### Clarity rules (non-negotiable)
 - Flat paper background: no grain, no noise, no dot grid behind text.
-- Serif weight ≥ 400 (500 for captions and the title word); sans labels 600. Never use Light (300) on screen.
+- Serif SemiBold (600) for headlines, captions and title; sans labels 700, sub-lines 600. Never use Light (300) on screen.
 - Minimum on-screen text: 20 px labels, 30 px sub-lines, 64 px captions at 1920×1080.
 - Cards carry a 1.5 px hairline border so edges stay crisp; placeholder bars at ≥ 20% ink.
 - Blur is only for motion (entrances, whips, travel). Nothing readable may stay blurred once it has settled.
-- Render PNG frames at CRF 12; web encode at CRF 18.
+- Render at 2× (`--scale=2`, 4K) and downscale to 1080p with lanczos: supersampled, crisp edges. PNG frames, CRF 12; web encode at CRF 18.
+- Pacing: every caption fully readable for ≥ 1.5 s after it lands; max 3 cycling words in an opening; typed text ≤ 30 characters.
 
 ## 3. Caption style
 - One idea per line, ≤ 9 words, sentence case, ending punctuation.

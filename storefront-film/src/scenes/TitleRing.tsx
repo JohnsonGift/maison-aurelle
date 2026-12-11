@@ -16,8 +16,8 @@ const RING: {kind: CardKind; inv?: boolean}[] = [
 ];
 const LEAD = 2; // the card the camera flies into
 const CX = 960, CY = 520, RX = 760, RY = 310;
-const ZOOM_AT = 100;
-const FOCUS_FRAME = 112;
+const ZOOM_AT = 104;
+const FOCUS_FRAME = 116;
 
 /** Title reveal: a ring of content cards spins in around the title, then the camera flies into the lead card. */
 export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({direction = 'energetic', whipIn = true}) => {
@@ -25,11 +25,11 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
   const c = sample.copy;
   const E = direction === 'energetic';
 
-  const spinDur = E ? 54 : 80;
-  const spins = E ? 2.2 : 0.9;
+  const spinDur = E ? 72 : 90;
+  const spins = E ? 1.3 : 0.7;
   const rot = (f: number) => -spins * Math.PI * 2 * (1 - ease.out(Math.min(1, Math.max(0, f / spinDur)))) + 0.006 * f;
   const omega = Math.abs(rot(frame) - rot(frame - 1));
-  const ringBlur = Math.min(40, omega * RX * 0.45);
+  const ringBlur = Math.min(24, omega * RX * 0.3);
   const phase = -rot(FOCUS_FRAME) + Math.PI / 2;
 
   const whip = whipIn ? 1 - tween(frame, 0, 18, 0, 1, ease.out) : 0;
@@ -49,7 +49,7 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
               const y = CY + RY * d;
               const s = lerp(0.55, 1.08, (d + 1) / 2);
               const appear = tween(frame, 2 + (i % 6) * 2, 20);
-              const dof = (1 - (d + 1) / 2) * 1.6;
+              const dof = 0;
               return (
                 <div key={i} style={{position: 'absolute', left: x, top: y, zIndex: Math.round(20 + d * 10), opacity: appear * lerp(0.85, 1, (d + 1) / 2), transform: `translate(-50%,-50%) perspective(1400px) rotateY(${-Math.cos(a) * 28}deg) scale(${s})`, filter: dof > 0.4 ? `blur(${dof}px)` : undefined}}>
                   <ContentCard kind={card.kind} inverted={card.inv} width={300} />
@@ -65,8 +65,8 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
               const sub = tween(frame, 40, 24);
               return (
                 <>
-                  <div style={{...type.headline, fontSize: 58, color: color.ink, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, filter: `blur(${(1 - k) * 6}px)`}}>{c.titleKicker}</div>
-                  <div style={{...type.display, fontSize: 172, fontWeight: 500, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: `blur(${(1 - t) * 10}px)`}}>{c.title}</div>
+                  <div style={{...type.headline, fontSize: 58, color: color.ink, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, filter: k < 0.98 ? `blur(${(1 - k) * 3}px)` : undefined}}>{c.titleKicker}</div>
+                  <div style={{...type.display, fontSize: 172, fontWeight: 500, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: t < 0.98 ? `blur(${(1 - t) * 4}px)` : undefined}}>{c.title}</div>
                   <div style={{...type.sub, color: color.inkSoft, marginTop: 14, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)`}}>{c.titleSub}</div>
                 </>
               );

@@ -8,8 +8,8 @@ import {Node, NodeGlyph} from '../components/Node';
 import {lerp, tween} from '../lib/anim';
 import {sample} from '../storyboard/sample';
 
-const SWAPS = [14, 34, 54, 76]; // frame each phrase arrives
-const WHIP = 112;
+const SWAPS = [16, 50, 84]; // frame each phrase arrives
+const WHIP = 122;
 
 /** Renders "*word*" segments in italic. */
 const Rich: React.FC<{text: string}> = ({text}) => (
@@ -29,7 +29,6 @@ const CARDS: {kind: CardKind; x: number; y: number; from: [number, number]; r: n
 const NODES: {g: NodeGlyph; x: number; y: number}[] = [
   {g: 'site', x: 380, y: 760},
   {g: 'crm', x: 1560, y: 760},
-  {g: 'flow', x: 610, y: 200},
   {g: 'ai', x: 1320, y: 190},
 ];
 
@@ -64,7 +63,7 @@ export const Opening: React.FC = () => {
               {leadWords.map((w, i) => {
                 const t = tween(frame, 2 + i * 3, 22);
                 return (
-                  <span key={i} style={{opacity: t, transform: `translateY(${(1 - t) * 20}px)`, filter: t < 0.98 ? `blur(${(1 - t) * 6}px)` : undefined, display: 'inline-block'}}>
+                  <span key={i} style={{opacity: t, transform: `translateY(${(1 - t) * 20}px)`, filter: t < 0.98 ? `blur(${(1 - t) * 3}px)` : undefined, display: 'inline-block'}}>
                     {w}
                   </span>
                 );
@@ -75,7 +74,7 @@ export const Opening: React.FC = () => {
                 const inT = tween(frame, SWAPS[i], 14, 0, 1, ease.out);
                 const outT = i < SWAPS.length - 1 ? tween(frame, SWAPS[i + 1] - 4, 10, 0, 1, ease.in) : 0;
                 const y = lerp(44, 0, inT) - outT * 44;
-                const b = (1 - inT) * 8 + outT * 8;
+                const b = (1 - inT) * 5 + outT * 5;
                 return (
                   <div key={w} style={{position: 'absolute', left: 0, right: 0, top: 6, textAlign: 'center', whiteSpace: 'nowrap', opacity: inT * (1 - outT), transform: `translateY(${y}px)`, filter: b > 0.1 ? `blur(${b}px)` : undefined}}>
                     <Rich text={w} />

@@ -11,8 +11,8 @@ export const color = {
   paper: '#F8F7F4', // warm off-white background
   paperDeep: '#EDEAE4',
   white: '#FFFFFF',
-  sand: '#D9D2C7', // soft neutral for image placeholders
-  stone: '#C6BFB4',
+  sand: '#CDC3B4', // soft neutral for image placeholders
+  stone: '#B4AB9E',
   line: '#B9B4AC', // hairlines & connectors
   signal: '#434343', // emphasis = ink; the palette stays monochrome
 };
@@ -24,19 +24,19 @@ export const font = {
 
 /** Type scale in px at 1920×1080. Scale with `layout.scale` for other formats. */
 export const type = {
-  display: {fontFamily: font.serif, fontWeight: 400, fontSize: 120, letterSpacing: -2.5, lineHeight: 1.02},
-  headline: {fontFamily: font.serif, fontWeight: 400, fontSize: 80, letterSpacing: -1.4, lineHeight: 1.1},
-  caption: {fontFamily: font.serif, fontWeight: 500, fontSize: 64, letterSpacing: -0.8, lineHeight: 1.18},
-  sub: {fontFamily: font.sans, fontWeight: 500, fontSize: 30, letterSpacing: -0.1, lineHeight: 1.35},
-  label: {fontFamily: font.sans, fontWeight: 600, fontSize: 22, letterSpacing: 0.2, lineHeight: 1.2},
-  micro: {fontFamily: font.sans, fontWeight: 600, fontSize: 16, letterSpacing: 1.4, lineHeight: 1.2, textTransform: 'uppercase' as const},
+  display: {fontFamily: font.serif, fontWeight: 600, fontSize: 120, letterSpacing: -2.5, lineHeight: 1.02},
+  headline: {fontFamily: font.serif, fontWeight: 600, fontSize: 80, letterSpacing: -1.4, lineHeight: 1.1},
+  caption: {fontFamily: font.serif, fontWeight: 600, fontSize: 64, letterSpacing: -0.8, lineHeight: 1.18},
+  sub: {fontFamily: font.sans, fontWeight: 600, fontSize: 32, letterSpacing: -0.1, lineHeight: 1.35},
+  label: {fontFamily: font.sans, fontWeight: 700, fontSize: 22, letterSpacing: 0.2, lineHeight: 1.2},
+  micro: {fontFamily: font.sans, fontWeight: 700, fontSize: 16, letterSpacing: 1.4, lineHeight: 1.2, textTransform: 'uppercase' as const},
 };
 
 export const radius = {card: 22, chip: 999, field: 10};
 
 export const shadow = {
-  card: '0 0 0 1.5px #E3DFD8, 0 14px 30px -16px rgba(67,67,67,0.28)',
-  lifted: '0 0 0 1.5px #E3DFD8, 0 26px 50px -22px rgba(67,67,67,0.38)',
+  card: '0 0 0 2px #D3CEC6, 0 14px 30px -16px rgba(67,67,67,0.30)',
+  lifted: '0 0 0 2px #D3CEC6, 0 26px 50px -22px rgba(67,67,67,0.40)',
 };
 
 /** Motion language. Two curves do almost all the work. */
@@ -50,9 +50,9 @@ export const fps = 30;
 
 /** Durations in frames @30fps. */
 export const dur = {
-  enter: 24, // element entrance
+  enter: 26, // element entrance
   exit: 14,
-  wordStagger: 3, // caption words
+  wordStagger: 4, // caption words
   itemStagger: 6, // cards / nodes
   travel: 36, // object moving between places
   draw: 30, // connector draw-on

@@ -2,13 +2,13 @@
   "name": "storefront-feature-film",
   "version": "1.0.0",
   "private": true,
-  "description": "Storefront integrations feature film — Remotion motion system",
+  "description": "Storefront integrations feature film \u2014 Remotion motion system",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render:sample": "remotion render src/index.ts StyleSample out/storefront-style-sample.mp4 --codec=h264 --crf=12",
-    "render:minimal": "remotion render src/index.ts DirectionMinimal out/direction-a-minimal.mp4 --codec=h264 --crf=12",
-    "render:energetic": "remotion render src/index.ts DirectionEnergetic out/direction-b-energetic.mp4 --codec=h264 --crf=12",
-    "still:thumb": "remotion still src/index.ts StyleSample out/thumbnail.jpg --frame=176 --image-format=jpeg --jpeg-quality=92",
+    "render:sample": "remotion render src/index.ts StyleSample out/storefront-style-sample-4k.mp4 --scale=2 --codec=h264 --crf=12 && ffmpeg -y -loglevel error -i out/storefront-style-sample-4k.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -c:a copy out/storefront-style-sample.mp4",
+    "render:minimal": "remotion render src/index.ts DirectionMinimal out/dir-a-4k.mp4 --scale=2 --codec=h264 --crf=12 --muted && ffmpeg -y -loglevel error -i out/dir-a-4k.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p out/direction-a-minimal.mp4 && rm out/dir-a-4k.mp4",
+    "render:energetic": "remotion render src/index.ts DirectionEnergetic out/dir-b-4k.mp4 --scale=2 --codec=h264 --crf=12 --muted && ffmpeg -y -loglevel error -i out/dir-b-4k.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p out/direction-b-energetic.mp4 && rm out/dir-b-4k.mp4",
+    "still:thumb": "remotion still src/index.ts StyleSample out/thumbnail.jpg --frame=180 --scale=2 --image-format=jpeg --jpeg-quality=95 && ffmpeg -y -loglevel error -i out/thumbnail.jpg -vf scale=1920:1080:flags=lanczos -q:v 2 out/thumbnail-1080.jpg && mv out/thumbnail-1080.jpg out/thumbnail.jpg",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

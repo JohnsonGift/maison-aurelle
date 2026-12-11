@@ -10,10 +10,11 @@ export const ContentCard: React.FC<{
   label?: string;
   style?: React.CSSProperties;
   inverted?: boolean;
-}> = ({kind, width = 300, label, style, inverted}) => {
+}> = ({kind, width = 300, label: labelProp, style, inverted}) => {
+  const label = labelProp ?? {product: 'Product', article: 'Article', lead: 'Lead', video: 'Video', stats: 'Enquiries', trust: 'Verified'}[kind];
   const fg = inverted ? color.white : color.ink;
   const bg = inverted ? color.ink : color.white;
-  const bar = inverted ? 'rgba(255,255,255,0.28)' : 'rgba(67,67,67,0.22)';
+  const bar = inverted ? 'rgba(255,255,255,0.45)' : 'rgba(67,67,67,0.38)';
   const s = width / 300;
   const Bar = ({w, h = 10, o = 1}: {w: string; h?: number; o?: number}) => (
     <div style={{width: w, height: h * s, borderRadius: 99, background: bar, opacity: o}} />
@@ -79,7 +80,7 @@ export const ContentCard: React.FC<{
         </div>
       )}
       {label && (
-        <div style={{...type.micro, fontSize: 13 * s, color: fg, opacity: 0.6, fontFamily: font.sans}}>{label}</div>
+        <div style={{...type.micro, fontSize: 15 * s, color: fg, opacity: 0.85, fontFamily: font.sans}}>{label}</div>
       )}
       <Bar w="88%" h={12} />
       <Bar w="62%" o={0.7} />

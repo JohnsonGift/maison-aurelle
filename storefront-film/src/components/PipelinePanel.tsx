@@ -19,9 +19,9 @@ export const PipelinePanel: React.FC<{
   const counts = [2, 3, 2, 1];
   const onDark = highlight > 0.5;
   const card = (key: React.Key, w1: number, w2: number) => (
-    <div key={key} style={{height: PIPE.card, marginBottom: PIPE.gap, borderRadius: 12, background: color.white, boxShadow: '0 0 0 1.5px #E3DFD8', padding: '0 14px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 9, boxSizing: 'border-box'}}>
-      <div style={{width: `${w1}%`, height: 10, borderRadius: 99, background: 'rgba(67,67,67,0.28)'}} />
-      <div style={{width: `${w2}%`, height: 10, borderRadius: 99, background: 'rgba(67,67,67,0.15)'}} />
+    <div key={key} style={{height: PIPE.card, marginBottom: PIPE.gap, borderRadius: 12, background: color.white, boxShadow: '0 0 0 2px #D3CEC6', padding: '0 14px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 9, boxSizing: 'border-box'}}>
+      <div style={{width: `${w1}%`, height: 10, borderRadius: 99, background: 'rgba(67,67,67,0.42)'}} />
+      <div style={{width: `${w2}%`, height: 10, borderRadius: 99, background: 'rgba(67,67,67,0.24)'}} />
     </div>
   );
   return (

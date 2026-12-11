@@ -5,14 +5,14 @@
 export const sample = {
   fps: 30,
   scenes: {
-    opening: {from: 0, duration: 130},
-    title: {from: 116, duration: 120},
-    lead: {from: 221, duration: 229},
+    opening: {from: 0, duration: 140},
+    title: {from: 126, duration: 128},
+    lead: {from: 240, duration: 210},
   },
   copy: {
     // Client storyboard: "Make your Storefront work with the tools you already use."
     openingLead: 'Make your Storefront work with',
-    openingWords: ['your *website.*', 'your *CRM.*', 'your *workflows.*', 'the tools you *already use.*'],
+    openingWords: ['your *website.*', 'your *CRM.*', 'the tools you *already use.*'],
     titleKicker: 'Storefront',
     title: 'Integrations',
     titleSub: 'Your Storefront can do more.',
@@ -22,7 +22,7 @@ export const sample = {
     teamCursor: 'Sales team',
     formLabels: ['Name', 'Company', 'Message'] as [string, string, string],
     formValues: ['Sam Taylor', 'Coastline Builders'] as [string, string],
-    formMessage: 'Can you quote 40 units for our Brisbane site?',
+    formMessage: 'Quote for 40 units, please.',
     formButton: 'Send enquiry',
     listingButton: 'Request a quote',
     leadChip: 'Quote request · Sam Taylor',

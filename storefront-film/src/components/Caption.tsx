@@ -52,7 +52,7 @@ export const Caption: React.FC<{
               display: 'inline-block',
               opacity: t,
               transform: `translateY(${(1 - t) * rise}px)`,
-              filter: `blur(${(1 - t) * 6}px)`,
+              filter: t < 0.98 ? `blur(${(1 - t) * 3}px)` : undefined,
               fontStyle: italic ? 'italic' : 'normal',
             }}
           >

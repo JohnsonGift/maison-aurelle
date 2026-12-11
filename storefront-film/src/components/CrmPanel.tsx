@@ -11,7 +11,7 @@ export const CrmPanel: React.FC<{
   highlight: number; // 1 = ink row, 0 = settled
   rowLabel?: string;
 }> = ({width = 620, title, incoming, highlight, rowLabel}) => {
-  const bar = (w: number, o = 1, bg = 'rgba(67,67,67,0.13)') => (
+  const bar = (w: number, o = 1, bg = 'rgba(67,67,67,0.2)') => (
     <div style={{width: w, height: 11, borderRadius: 99, background: bg, opacity: o}} />
   );
   const Row: React.FC<{o?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
@@ -23,7 +23,7 @@ export const CrmPanel: React.FC<{
   return (
     <div style={{width, background: color.white, borderRadius: radius.card, boxShadow: shadow.lifted, overflow: 'hidden'}}>
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '24px 26px 20px'}}>
-        <div style={{...type.label, fontSize: 20, color: color.ink}}>{title}</div>
+        <div style={{...type.label, fontSize: 24, color: color.ink}}>{title}</div>
         <div style={{display: 'flex', gap: 8}}>
           {[0, 1, 2].map((i) => (
             <div key={i} style={{width: 8, height: 8, borderRadius: '50%', background: color.line}} />

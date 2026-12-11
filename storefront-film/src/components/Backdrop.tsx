@@ -5,8 +5,8 @@ import {color} from '../brand/tokens';
 /** Warm paper background, faint dot grid and a soft vignette. `tone="ink"` inverts. */
 export const Backdrop: React.FC<{tone?: 'paper' | 'ink'; grid?: boolean; drift?: boolean}> = ({
   tone = 'paper',
-  grid = true,
-  drift = true,
+  grid = false,
+  drift = false,
 }) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
@@ -30,16 +30,10 @@ export const Backdrop: React.FC<{tone?: 'paper' | 'ink'; grid?: boolean; drift?:
         style={{
           background:
             tone === 'paper'
-              ? 'radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255,255,255,0.65), rgba(237,234,228,0) 70%)'
+              ? 'none'
               : 'radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255,255,255,0.06), rgba(0,0,0,0) 70%)',
         }}
       />
-      <svg width={width} height={height} style={{position: 'absolute', opacity: tone === 'paper' ? 0.05 : 0.08, mixBlendMode: 'multiply'}}>
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={Math.floor(frame / 2) % 6} stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#grain)" />
-      </svg>
     </AbsoluteFill>
   );
 };

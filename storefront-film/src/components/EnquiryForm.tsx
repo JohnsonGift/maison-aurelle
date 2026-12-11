@@ -16,7 +16,7 @@ export const EnquiryForm: React.FC<{
   width?: number;
 }> = ({labels, values, typed, caret, autofill, press, button, width = 420}) => {
   const field = (active: boolean, children: React.ReactNode, tall = false) => (
-    <div style={{minHeight: tall ? 96 : 50, borderRadius: radius.field, border: `1.5px solid ${active ? color.ink : color.paperDeep}`, padding: tall ? '14px 16px' : '0 16px', display: 'flex', alignItems: tall ? 'flex-start' : 'center', boxSizing: 'border-box', ...type.sub, fontSize: 21, color: color.ink}}>
+    <div style={{minHeight: tall ? 96 : 50, borderRadius: radius.field, border: `1.5px solid ${active ? color.ink : color.paperDeep}`, padding: tall ? '14px 16px' : '0 16px', display: 'flex', alignItems: tall ? 'flex-start' : 'center', boxSizing: 'border-box', ...type.sub, fontSize: 23, color: color.ink}}>
       {children}
     </div>
   );
@@ -24,12 +24,12 @@ export const EnquiryForm: React.FC<{
     <div style={{width, background: color.white, borderRadius: radius.card, boxShadow: shadow.lifted, padding: 28, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16}}>
       {[0, 1].map((i) => (
         <div key={i} style={{display: 'flex', flexDirection: 'column', gap: 8}}>
-          <div style={{...type.micro, fontSize: 12, color: color.inkMute}}>{labels[i]}</div>
+          <div style={{...type.micro, fontSize: 14, color: color.inkMute}}>{labels[i]}</div>
           {field(false, <span style={{opacity: Math.max(0, Math.min(1, autofill * 2 - i))}}>{values[i]}</span>)}
         </div>
       ))}
       <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
-        <div style={{...type.micro, fontSize: 12, color: color.inkMute}}>{labels[2]}</div>
+        <div style={{...type.micro, fontSize: 14, color: color.inkMute}}>{labels[2]}</div>
         {field(
           caret,
           <span>

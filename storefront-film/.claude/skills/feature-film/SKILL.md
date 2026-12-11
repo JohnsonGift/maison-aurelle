@@ -29,6 +29,14 @@ project. The brand system and components already exist. **Compose from them. Nev
 - Cards: radius 22, soft long shadow, abstract geometry only. **No screenshots, no real UI, no third-party logos**:
   name destinations generically ("Your CRM", "Your website", "Workflows", "AI tools").
 
+### Clarity rules (non-negotiable)
+- Flat paper background: no grain, no noise, no dot grid behind text.
+- Serif weight ≥ 400 (500 for captions and the title word); sans labels 600. Never use Light (300) on screen.
+- Minimum on-screen text: 20 px labels, 30 px sub-lines, 64 px captions at 1920×1080.
+- Cards carry a 1.5 px hairline border so edges stay crisp; placeholder bars at ≥ 20% ink.
+- Blur is only for motion (entrances, whips, travel). Nothing readable may stay blurred once it has settled.
+- Render PNG frames at CRF 12; web encode at CRF 18.
+
 ## 3. Caption style
 - One idea per line, ≤ 9 words, sentence case, ending punctuation.
 - Conversational, second person ("your listing", "your CRM").
@@ -85,10 +93,10 @@ Expected additions for the full film: `EndCard`, `WorkflowSteps`, `ApiPanel`, `W
 
 ## 8. Rendering
 ```bash
-npm run render:sample                      # 16:9 master, CRF 16
+npm run render:sample                      # 16:9 master, CRF 12
 npx remotion render src/index.ts <Id> out/<name>.mp4 --codec=h264 --crf=16
 # web-ready (fast start, small):
-ffmpeg -i out/<name>.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out/<name>-web.mp4
+ffmpeg -i out/<name>.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out/<name>-web.mp4
 npx remotion still src/index.ts <Id> out/thumbnail.jpg --frame=<title frame> && ffmpeg -i out/thumbnail.jpg -quality 88 out/thumbnail.webp
 ```
 On machines without a downloadable Chrome, set `REMOTION_CHROME=/path/to/chrome-headless-shell`.

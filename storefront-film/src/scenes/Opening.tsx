@@ -48,7 +48,7 @@ export const Opening: React.FC = () => {
           })}
 
           <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-            <div style={{...type.headline, fontSize: 76, color: color.ink, display: 'flex', alignItems: 'baseline', columnGap: '0.26em'}}>
+            <div style={{...type.headline, fontSize: 88, color: color.ink, display: 'flex', alignItems: 'baseline', columnGap: '0.26em'}}>
               {leadWords.map((w, i) => {
                 const t = tween(frame, 2 + i * 3, 22);
                 return (
@@ -57,7 +57,7 @@ export const Opening: React.FC = () => {
                   </span>
                 );
               })}
-              <span style={{position: 'relative', display: 'inline-block', width: 330}}>
+              <span style={{position: 'relative', display: 'inline-block', width: 390}}>
                 <span style={{visibility: 'hidden', fontStyle: 'italic'}}>products.</span>
                 {c.openingWords.map((w, i) => {
                   const inT = tween(frame, SWAPS[i], 14, 0, 1, ease.out);

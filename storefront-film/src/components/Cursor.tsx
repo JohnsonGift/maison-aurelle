@@ -10,10 +10,10 @@ export const Cursor: React.FC<{x: number; y: number; name: string; tone?: 'ink' 
       {ring && (
         <div style={{position: 'absolute', left: -22 * (0.5 + press), top: -22 * (0.5 + press), width: 44 * (0.5 + press), height: 44 * (0.5 + press), borderRadius: '50%', border: `2px solid ${bg}`, opacity: 1 - press}} />
       )}
-      <svg width="26" height="26" viewBox="0 0 26 26" style={{position: 'absolute', left: -3, top: -3, transform: `scale(${1 - 0.15 * Math.sin(Math.PI * press)})`}}>
+      <svg width="34" height="34" viewBox="0 0 26 26" style={{position: 'absolute', left: -4, top: -4, transform: `scale(${1 - 0.15 * Math.sin(Math.PI * press)})`}}>
         <path d="M3 2.5l18 8.6-7.6 2.3-3.4 7.4z" fill={bg} stroke={color.white} strokeWidth="1.6" strokeLinejoin="round" />
       </svg>
-      <div style={{...type.label, fontSize: 17, position: 'absolute', left: 20, top: 22, padding: '5px 12px', borderRadius: 999, background: bg, color: color.white, whiteSpace: 'nowrap', boxShadow: '0 6px 16px -8px rgba(67,67,67,0.5)'}}>{name}</div>
+      <div style={{...type.label, fontSize: 20, position: 'absolute', left: 26, top: 30, padding: '5px 12px', borderRadius: 999, background: bg, color: color.white, whiteSpace: 'nowrap', boxShadow: '0 6px 16px -8px rgba(67,67,67,0.5)'}}>{name}</div>
     </div>
   );
 };

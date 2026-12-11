@@ -15,12 +15,12 @@ import {At} from '../lib/layout';
 import {cubic, lerp, Pt, sCurve, tween} from '../lib/anim';
 import {sample} from '../storyboard/sample';
 
-const LISTING: Pt = {x: 430, y: 590};
-const BUTTON: Pt = {x: 430, y: 800};
+const LISTING: Pt = {x: 470, y: 600};
+const BUTTON: Pt = {x: 470, y: 815};
 const FORM: Pt = {x: 880, y: 600};
-const MSG: Pt = {x: 840, y: 650};
-const SEND: Pt = {x: 880, y: 772};
-const CRM_LEFT = 1200, CRM_TOP = 330, CRM_W = 600;
+const MSG: Pt = {x: 840, y: 660};
+const SEND: Pt = {x: 880, y: 795};
+const CRM_LEFT = 1135, CRM_TOP = 330, CRM_W = 600;
 const ROW_Y = CRM_TOP + 64 + 25 + CRM_ROW_H / 2;
 const DOCK: Pt = {x: CRM_LEFT + 170, y: ROW_Y};
 
@@ -98,6 +98,7 @@ export const LeadToCrm: React.FC = () => {
       </AbsoluteFill>
       <Burst x={1330} y={175} t={frame - 172} />
 
+      <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '960px 660px'}}>
       {/* Listing */}
       <At x={LISTING.x} y={LISTING.y}>
         <ContentCard kind="product" width={330} />
@@ -141,6 +142,7 @@ export const LeadToCrm: React.FC = () => {
 
       <Cursor x={buyer.x} y={buyer.y} name={c.buyerCursor} press={buyerPress} opacity={buyerOpacity} tone="sand" />
       <Cursor x={team.x} y={team.y} name={c.teamCursor} opacity={teamOpacity} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

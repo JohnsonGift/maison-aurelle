@@ -49,9 +49,9 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
               const y = CY + RY * d;
               const s = lerp(0.55, 1.08, (d + 1) / 2);
               const appear = tween(frame, 2 + (i % 6) * 2, 20);
-              const dof = (1 - (d + 1) / 2) * 3;
+              const dof = (1 - (d + 1) / 2) * 1.6;
               return (
-                <div key={i} style={{position: 'absolute', left: x, top: y, zIndex: Math.round(20 + d * 10), opacity: appear * lerp(0.7, 1, (d + 1) / 2), transform: `translate(-50%,-50%) perspective(1400px) rotateY(${-Math.cos(a) * 28}deg) scale(${s})`, filter: dof > 0.4 ? `blur(${dof}px)` : undefined}}>
+                <div key={i} style={{position: 'absolute', left: x, top: y, zIndex: Math.round(20 + d * 10), opacity: appear * lerp(0.85, 1, (d + 1) / 2), transform: `translate(-50%,-50%) perspective(1400px) rotateY(${-Math.cos(a) * 28}deg) scale(${s})`, filter: dof > 0.4 ? `blur(${dof}px)` : undefined}}>
                   <ContentCard kind={card.kind} inverted={card.inv} width={300} />
                 </div>
               );
@@ -65,8 +65,8 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
               const sub = tween(frame, 40, 24);
               return (
                 <>
-                  <div style={{...type.headline, fontSize: 46, color: color.ink, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, filter: `blur(${(1 - k) * 6}px)`}}>{c.titleKicker}</div>
-                  <div style={{...type.display, fontSize: 168, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: `blur(${(1 - t) * 10}px)`}}>{c.title}</div>
+                  <div style={{...type.headline, fontSize: 58, color: color.ink, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, filter: `blur(${(1 - k) * 6}px)`}}>{c.titleKicker}</div>
+                  <div style={{...type.display, fontSize: 180, fontWeight: 500, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: `blur(${(1 - t) * 10}px)`}}>{c.title}</div>
                   <div style={{...type.sub, color: color.inkSoft, marginTop: 14, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)`}}>{c.titleSub}</div>
                 </>
               );

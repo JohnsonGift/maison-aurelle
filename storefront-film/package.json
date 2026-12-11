@@ -8,7 +8,7 @@
     "render:sample": "remotion render src/index.ts StyleSample out/storefront-style-sample.mp4 --codec=h264 --crf=12",
     "render:minimal": "remotion render src/index.ts DirectionMinimal out/direction-a-minimal.mp4 --codec=h264 --crf=12",
     "render:energetic": "remotion render src/index.ts DirectionEnergetic out/direction-b-energetic.mp4 --codec=h264 --crf=12",
-    "still:thumb": "remotion still src/index.ts StyleSample out/thumbnail.jpg --frame=160 --image-format=jpeg --jpeg-quality=92",
+    "still:thumb": "remotion still src/index.ts StyleSample out/thumbnail.jpg --frame=176 --image-format=jpeg --jpeg-quality=92",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -66,7 +66,7 @@ export const TitleRing: React.FC<{direction?: Direction; whipIn?: boolean}> = ({
               return (
                 <>
                   <div style={{...type.headline, fontSize: 58, color: color.ink, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, filter: `blur(${(1 - k) * 6}px)`}}>{c.titleKicker}</div>
-                  <div style={{...type.display, fontSize: 180, fontWeight: 500, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: `blur(${(1 - t) * 10}px)`}}>{c.title}</div>
+                  <div style={{...type.display, fontSize: 172, fontWeight: 500, color: color.ink, opacity: t, transform: `translateY(${(1 - t) * 30}px) scale(${lerp(0.96, 1, t)})`, filter: `blur(${(1 - t) * 10}px)`}}>{c.title}</div>
                   <div style={{...type.sub, color: color.inkSoft, marginTop: 14, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)`}}>{c.titleSub}</div>
                 </>
               );

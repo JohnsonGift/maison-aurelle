@@ -5,19 +5,19 @@
 export const sample = {
   fps: 30,
   scenes: {
-    opening: {from: 0, duration: 104},
-    title: {from: 90, duration: 130},
-    lead: {from: 205, duration: 245},
+    opening: {from: 0, duration: 130},
+    title: {from: 116, duration: 120},
+    lead: {from: 221, duration: 229},
   },
   copy: {
-    openingLead: 'Your Storefront is full of',
-    openingWords: ['products.', 'articles.', 'buyers.'],
-    openingCursors: ['Buyer', 'Buyer', 'Buyer'],
+    // Client storyboard: "Make your Storefront work with the tools you already use."
+    openingLead: 'Make your Storefront work with',
+    openingWords: ['your *website.*', 'your *CRM.*', 'your *workflows.*', 'the tools you *already use.*'],
     titleKicker: 'Storefront',
-    title: 'Connected',
-    titleSub: 'Send products, articles and leads wherever you work.',
-    leadLine1: 'A buyer asks for a quote…',
-    leadLine2: '…and it lands in your CRM, *automatically.*',
+    title: 'Integrations',
+    titleSub: 'Your Storefront can do more.',
+    leadCaption: 'New leads? Straight to your *CRM.*',
+    leadCaptionBreak: 2, // pause after "New leads?" until the lead takes off
     buyerCursor: 'Buyer',
     teamCursor: 'Sales team',
     formLabels: ['Name', 'Company', 'Message'] as [string, string, string],
@@ -27,6 +27,7 @@ export const sample = {
     listingButton: 'Request a quote',
     leadChip: 'Quote request · Sam Taylor',
     crmTitle: 'Your CRM',
+    stages: ['Incoming', 'Contacted', 'Quoted', 'Won'],
     crmRow: 'Sam Taylor',
     crmDone: 'Lead added',
   },

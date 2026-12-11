@@ -54,17 +54,17 @@ def noise_swell(centre, width, amp):
     nz = np.random.default_rng(1).standard_normal(m.sum())
     nz = np.convolve(nz, np.ones(40) / 40, mode='same')
     out[m, 0] += nz * env * amp; out[m, 1] += nz * env * amp
-noise_swell(3.0, 0.45, 1.1)   # whip into title
-noise_swell(7.0, 0.5, 0.9)    # fly into lead card
-noise_swell(12.3, 0.5, 0.8)   # lead travels to CRM
+noise_swell(3.9, 0.45, 1.1)   # whip into title
+noise_swell(7.4, 0.5, 0.9)    # fly into lead card
+noise_swell(12.6, 0.5, 0.8)   # lead travels to CRM
 def click(at):
     m = (t >= at) & (t < at + 0.05)
     tt = t[m] - at
     out[m] += (np.sin(2 * np.pi * 2200 * tt) * np.exp(-tt * 120) * 0.12)[:, None]
-for at in (8.0, 11.2):          # cursor clicks
+for at in (8.57, 11.77):          # cursor clicks
     click(at)
 for f, d in ((note(86), 0.0), (note(93), 0.08)):
-    s = 12.95 + d
+    s = 13.3 + d
     m = (t >= s) & (t < s + 1.5)
     tt = t[m] - s
     v = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 4) * 0.06

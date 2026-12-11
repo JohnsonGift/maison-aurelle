@@ -5,6 +5,8 @@ description: Produce a Storefront feature film (abstract motion graphics, captio
 
 # Storefront feature film: production skill
 
+**House style name: "Paper & Ink"**: warm paper, #434343 ink, serif captions with one italic word, abstract cards, named cursors, orbiting card ring, whip and fly-through transitions.
+
 You are producing a short, evergreen, caption-led motion-graphics film in this Remotion
 project. The brand system and components already exist. **Compose from them. Never restyle inline.**
 

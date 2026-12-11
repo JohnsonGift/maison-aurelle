@@ -20,7 +20,8 @@ export const Caption: React.FC<{
   rise?: number;
   tone?: string;
   style?: React.CSSProperties;
-}> = ({text, start = 0, exitAt, variant = 'caption', align = 'center', maxWidth = 1300, stagger = dur.wordStagger, rise = 22, tone = color.ink, style}) => {
+  pause?: {after: number; frames: number};
+}> = ({pause, text, start = 0, exitAt, variant = 'caption', align = 'center', maxWidth = 1300, stagger = dur.wordStagger, rise = 22, tone = color.ink, style}) => {
   const frame = useCurrentFrame();
   const words = text.split(' ');
   const exit = exitAt === undefined ? 0 : tween(frame, exitAt, dur.exit, 0, 1, ease.in);
@@ -43,7 +44,7 @@ export const Caption: React.FC<{
       {words.map((raw, i) => {
         const italic = raw.startsWith('*');
         const w = raw.replace(/\*/g, '');
-        const t = tween(frame, start + i * stagger, dur.enter);
+        const t = tween(frame, start + i * stagger + (pause && i >= pause.after ? pause.frames : 0), dur.enter);
         return (
           <span
             key={i}

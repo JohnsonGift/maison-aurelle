@@ -7,7 +7,7 @@ import {Caption} from '../components/Caption';
 import {Chip} from '../components/Chip';
 import {Connector} from '../components/Connector';
 import {ContentCard} from '../components/ContentCard';
-import {CrmPanel, CRM_ROW_H} from '../components/CrmPanel';
+import {PipelinePanel, PIPE} from '../components/PipelinePanel';
 import {Cursor} from '../components/Cursor';
 import {EnquiryForm} from '../components/EnquiryForm';
 import {MotionBlur} from '../components/MotionBlur';
@@ -15,14 +15,15 @@ import {At} from '../lib/layout';
 import {cubic, lerp, Pt, sCurve, tween} from '../lib/anim';
 import {sample} from '../storyboard/sample';
 
-const LISTING: Pt = {x: 470, y: 600};
-const BUTTON: Pt = {x: 470, y: 815};
-const FORM: Pt = {x: 880, y: 600};
-const MSG: Pt = {x: 840, y: 660};
-const SEND: Pt = {x: 880, y: 795};
-const CRM_LEFT = 1135, CRM_TOP = 330, CRM_W = 600;
-const ROW_Y = CRM_TOP + 64 + 25 + CRM_ROW_H / 2;
-const DOCK: Pt = {x: CRM_LEFT + 170, y: ROW_Y};
+const LISTING: Pt = {x: 420, y: 600};
+const BUTTON: Pt = {x: 420, y: 815};
+const FORM: Pt = {x: 820, y: 600};
+const MSG: Pt = {x: 780, y: 660};
+const SEND: Pt = {x: 820, y: 795};
+const CRM_LEFT = 1075, CRM_TOP = 360, CRM_W = 700;
+const COL_W = (CRM_W - PIPE.pad * 2 - PIPE.colGap * 3) / 4;
+const ROW_Y = CRM_TOP + PIPE.header + PIPE.colHead + PIPE.card / 2;
+const DOCK: Pt = {x: CRM_LEFT + PIPE.pad + COL_W / 2, y: ROW_Y};
 
 /** Keyframed cursor path: [frame, x, y][] with eased segments. */
 const path = (frame: number, keys: [number, number, number][]): Pt => {
@@ -81,8 +82,8 @@ export const LeadToCrm: React.FC = () => {
 
   const team = path(frame, [
     [186, 1980, 980],
-    [212, CRM_LEFT + 440, ROW_Y + 18],
-    [245, CRM_LEFT + 450, ROW_Y + 22],
+    [212, DOCK.x + 50, ROW_Y + 16],
+    [245, DOCK.x + 56, ROW_Y + 20],
   ]);
   const teamOpacity = tween(frame, 186, 10);
 
@@ -91,14 +92,11 @@ export const LeadToCrm: React.FC = () => {
       <Backdrop />
 
       <AbsoluteFill style={{alignItems: 'center', top: 130}}>
-        <Caption text={c.leadLine1} start={10} exitAt={136} variant="caption" />
+        <Caption text={c.leadCaption} start={10} variant="caption" maxWidth={1500} pause={{after: c.leadCaptionBreak, frames: 132}} />
       </AbsoluteFill>
-      <AbsoluteFill style={{alignItems: 'center', top: 130}}>
-        <Caption text={c.leadLine2} start={150} variant="caption" maxWidth={1500} />
-      </AbsoluteFill>
-      <Burst x={1330} y={175} t={frame - 172} />
+      <Burst x={1385} y={178} t={frame - 160} />
 
-      <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '960px 660px'}}>
+      <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '930px 660px'}}>
       {/* Listing */}
       <At x={LISTING.x} y={LISTING.y}>
         <ContentCard kind="product" width={330} />
@@ -117,7 +115,7 @@ export const LeadToCrm: React.FC = () => {
       {/* CRM with a gentle perspective tilt */}
       <div style={{position: 'absolute', left: CRM_LEFT, top: CRM_TOP, perspective: 1600}}>
         <div style={{transform: `rotateY(${tilt}deg)`, transformOrigin: '0% 50%'}}>
-          <CrmPanel width={CRM_W} title={c.crmTitle} incoming={incoming} highlight={highlight} rowLabel={c.crmRow} />
+          <PipelinePanel width={CRM_W} title={c.crmTitle} stages={c.stages} incoming={incoming} highlight={highlight} newLabel={c.crmRow} />
         </div>
         <div style={{position: 'absolute', right: -20, top: -26, transform: `scale(${done})`, opacity: Math.min(1, done)}}>
           <Chip text={c.crmDone} icon="check" inverted />

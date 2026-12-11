@@ -6,11 +6,11 @@ Hi [name],
 
 I've already built the trial sample in Remotion with Claude Code, so you can judge the workflow and the result together:
 
-- **15 s style sample** (opening line → title reveal → buyer lead moving into a CRM): [link]
+- **15 s style sample**, built from your storyboard copy: "Make your Storefront work with the tools you already use." → "Storefront Integrations" → "New leads? Straight to your CRM." [link]
 - **Two 5 s directions**: A *Restrained minimal* [link] · B *Energetic*, with springs, faster staggers and an ink-to-paper wipe [link]
 - **Source**: a Remotion project with a token-based brand system, reusable components (content cards, connectors, nodes, captions, CRM panel, enquiry form), storyboard-as-data and a Claude skill [repo/zip link]
 
-The style is warm paper, `#434343` ink instead of black, a light serif for captions with italic emphasis, Inter for labels, and abstract geometry only, with no screenshots or logos. The captions are evergreen: no "new", "now" or "introducing".
+I've named the style **"Paper & Ink"**, so later videos can ask for it by name. It uses warm paper, `#434343` ink instead of black, a light serif for captions with italic emphasis, Inter for labels, and abstract geometry only, with no screenshots or logos. The captions are evergreen: no "new", "now" or "introducing".
 
 ## Relevant work
 1. [link: your abstract SaaS / motion piece]
@@ -42,11 +42,12 @@ Because everything is code, a caption change is a one-line edit and re-render, a
 | Revisions | [2] rounds on captions, timing and graphics included |
 
 ## Questions and risks
-1. **Storyboard attachment**: it didn't come through with the brief. The sample uses my own copy, which I'll swap for yours.
-2. **Product name**: is the feature called "Storefront" on screen, or does it have its own name for the title card?
+1. **"Introducing"**: the storyboard's title card reads "Introducing Storefront integrations", but the objective asks us to avoid "introducing". The sample shows "Storefront / Integrations" without it. Which do you prefer?
+2. **Pipeline stages**: the CRM appears as an abstract pipeline (Incoming → Contacted → Quoted → Won). Do you want different stage names?
 3. **Use case 4 (APIs, webhooks, MCP)**: should these terms appear on screen as small labels, or only as "AI tools"?
 4. **Music**: do you have a library subscription (for licence ownership), or should I license the track?
-5. **Remotion licence**: Remotion is free for companies of up to 3 people. Larger companies need a company licence. Please confirm which applies to you.
-6. **Scope risk**: there are many approval gates (directions → 15 s pilot → full film → comprehension test → three formats). A fixed timeline per gate, with consolidated feedback per round, will keep this on schedule.
+5. **Skill as a Google Doc**: I'll deliver the skill in the project and as a Google Doc in your Drive. Which folder should I use?
+6. **Remotion licence**: Remotion is free for companies of up to 3 people. Larger companies need a company licence. Please confirm which applies to you.
+7. **Scope risk**: there are many approval gates (directions → 15 s pilot → full film → comprehension test → three formats). A fixed timeline per gate, with consolidated feedback per round, will keep this on schedule.
 
 [Your name]

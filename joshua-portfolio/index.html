@@ -3,208 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joshua Ikujuni Ayobamidele | Marketing Automation & Growth</title>
-<meta name="description" content="CRM setup, websites, ads, AI chatbots and marketing automation by Joshua Ikujuni Ayobamidele.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--navy:#0f1f3d;--navy-2:#16294f;--blue:#2f5bea;--sky:#e8eefc;--ink:#1a2233;--muted:#5b6578;--line:#e3e7ef;--bg:#f7f9fc}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  section{padding:88px 0}
-  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-  h2{font-size:clamp(1.8rem,3.5vw,2.4rem);line-height:1.2;color:var(--navy);margin-bottom:36px}
-  .btn{display:inline-block;padding:14px 26px;border-radius:10px;font-weight:600;transition:.2s;border:0;cursor:pointer;font:inherit;font-weight:600}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:#2449c4}
-  .btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
-
-  nav{position:sticky;top:0;z-index:50;background:rgba(15,31,61,.96);backdrop-filter:blur(8px)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{color:#fff;font-weight:800;font-size:1.15rem}
-  .logo span{color:#7fa0ff}
-  .links{display:flex;gap:26px}
-  .links a{color:#c9d3ea;font-size:.95rem;font-weight:500}
-  .links a:hover{color:#fff}
-  @media(max-width:720px){.links{display:none}}
-
-  /* 1. Hero */
-  #home{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:72px 0 88px}
-  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
-  .hero h1{font-size:clamp(2.2rem,4.6vw,3.3rem);line-height:1.1;margin-bottom:14px}
-  .hero .role{color:#7fa0ff;font-weight:600;font-size:1.15rem;margin-bottom:16px}
-  .hero p{color:#c9d3ea;font-size:1.1rem;margin-bottom:30px}
-  .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 20%;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-  @media(max-width:880px){.hero{grid-template-columns:1fr}.photo{max-width:420px}}
-
-  /* Portfolio galleries */
-  #websites{background:var(--bg)}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .gallery.two{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:580px){.gallery,.gallery.two{grid-template-columns:1fr}}
-  .work{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.25s}
-  .work:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(15,31,61,.12)}
-  .work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-  .work .cap{padding:16px 18px}
-  .work h3{font-size:1.02rem;color:var(--navy)}
-  .work p{color:var(--muted);font-size:.9rem}
-  .pill{position:absolute;top:12px;left:12px;background:rgba(15,31,61,.85);color:#fff;font-size:.72rem;font-weight:600;padding:5px 10px;border-radius:999px}
-
-  /* 4. Services */
-  #services{background:var(--navy);color:#fff}
-  #services h2{color:#fff}
-  #services .eyebrow{color:#7fa0ff}
-  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:800px){.svc{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:480px){.svc{grid-template-columns:1fr}}
-  .svc div{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;font-weight:600}
-  .svc span{font-size:1.4rem}
-
-  /* 5. Contact */
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  @media(max-width:820px){.contact{grid-template-columns:1fr}}
-  .contact .lead{color:var(--muted);font-size:1.05rem;margin:-20px 0 24px}
-  .mail{display:inline-flex;align-items:center;gap:12px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--navy)}
-  .mail:hover{border-color:var(--blue);background:var(--sky)}
-  form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
-  label{font-size:.85rem;font-weight:600;color:var(--navy)}
-  input,select,textarea{width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-  textarea{min-height:100px;resize:vertical}
-  footer{background:var(--navy);color:#9eabc7;text-align:center;padding:26px 0;font-size:.85rem}
-
-  /* Animations */
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  .hero h1,.hero .role,.hero p,.hero .cta{animation:fadeUp .8s ease both}
-  .hero .role{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .cta{animation-delay:.45s}
-  .photo{animation:fadeUp 1s .2s ease both}
-  .photo img{animation:float 6s ease-in-out infinite}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  @keyframes float{50%{transform:translateY(-12px)}}
-  .thumb{overflow:hidden}
-  .work img{transition:transform .6s ease}
-  .work:hover img{transform:scale(1.06)}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .tags span{font-size:.72rem;font-weight:600;background:var(--sky);color:var(--navy-2);padding:3px 9px;border-radius:999px}
-  .open{display:inline-block;margin-top:12px;color:var(--blue);font-weight:700;font-size:.9rem;transition:.2s}
-  .work:hover .open{transform:translateX(6px)}
-  .pill{background:#22c55e!important;z-index:2}
-  .svc div{transition:.25s}.svc div:hover{background:rgba(127,160,255,.18);transform:translateY(-3px)}
-  .btn-primary{position:relative;overflow:hidden}
-  .btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3s infinite}
-  @keyframes shine{to{left:130%}}
-  #websites{background:#fff}#work{background:var(--bg)}
-</style>
+<title>Joshua Ikujuni Ayobamidele — CRM, Automation & AI Growth Specialist</title>
+<meta name="description" content="Joshua Ikujuni builds the growth systems behind ambitious businesses: GoHighLevel & HubSpot CRMs, sales automation, AI chatbots, AI video ads, high-converting websites and paid ads.">
+<meta property="og:title" content="Joshua Ikujuni — CRM, Automation & AI Growth Specialist">
+<meta property="og:image" content="media/reel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<nav>
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-bg" src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline></video>
   <div class="wrap">
-    <a href="#home" class="logo">Joshua<span>.</span>Ikujuni</a>
-    <div class="links">
-      <a href="#work">CRM &amp; AI</a>
-      <a href="#websites">Websites &amp; Ads</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<!-- 1. HOME -->
-<section id="home">
-  <div class="wrap hero">
     <div>
-      <h1>Joshua Ikujuni Ayobamidele</h1>
-      <p class="role">CRM · Websites · Ads · AI Automation</p>
-      <p>I help businesses get more customers and save time.</p>
-      <div class="cta">
-        <a href="#work" class="btn btn-primary">See My Work</a>
-        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      <span class="eyebrow rv">CRM · Automation · AI Growth Systems</span>
+      <h1 class="split">I build the systems that turn <em>attention</em> into <em>revenue.</em></h1>
+      <p class="lead rv d2">I'm <b>Joshua Ikujuni Ayobamidele</b>. I help founders and growing companies scale without adding headcount. I build <b>GoHighLevel &amp; HubSpot CRMs</b> that never lose a lead, <b>automations and AI agents</b> that follow up while you sleep, and <b>cinematic AI video ads</b> that stop the scroll and sell.</p>
+      <div class="hero-ctas rv d3">
+        <a class="btn btn-gold" href="#contact">Book a Strategy Call →</a>
+        <a class="btn btn-line" href="#showreel">▶ Watch the Showreel</a>
       </div>
+      <div class="trust rv d4"><span>GoHighLevel &amp; HubSpot</span><span>n8n · Zapier · Make</span><span>Meta &amp; Google Ads</span><span>AI Video Production</span></div>
     </div>
-    <div class="photo"><img src="joshua.jpg" alt="Joshua Ikujuni Ayobamidele"></div>
+    <div class="portrait rv d2">
+      <div class="frame"><img src="media/joshua-portrait.jpg" alt="Joshua Ikujuni Ayobamidele"></div>
+      <div class="badge b1"><b data-n="100" data-s="+">0</b>AI videos produced</div>
+      <div class="badge b2"><b data-n="35" data-s="+">0</b>Workflows built</div>
+    </div>
   </div>
-</section>
+  </section>
 
-<!-- 2. PORTFOLIO: CRM, AUTOMATION & AI -->
-<section id="work">
+<!-- MARQUEE -->
+<div class="marquee"><div class="track">
+  <span>GoHighLevel</span><span>HubSpot</span><span>n8n</span><span>Zapier</span><span>Make</span><span>Meta Ads</span><span>Google Ads</span><span>OpenAI</span><span>WhatsApp API</span><span>Twilio</span><span>Calendly</span><span>Stripe</span><span>Shopify</span><span>Veo · Kling · Runway</span>
+  <span>GoHighLevel</span><span>HubSpot</span><span>n8n</span><span>Zapier</span><span>Make</span><span>Meta Ads</span><span>Google Ads</span><span>OpenAI</span><span>WhatsApp API</span><span>Twilio</span><span>Calendly</span><span>Stripe</span><span>Shopify</span><span>Veo · Kling · Runway</span>
+</div></div>
+
+<!-- STATS -->
+<section style="padding:90px 0">
   <div class="wrap">
-    <p class="eyebrow reveal">Portfolio</p>
-    <h2 class="reveal">CRM, Automation &amp; AI</h2>
-    <div class="gallery">
-      <a class="work reveal" href="demos/crm.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-crm.jpg" alt="CRM Pipeline"></div><div class="cap"><h3>CRM Pipeline</h3><p>Drag leads through the sales stages</p><div class="tags"><span>GoHighLevel</span><span>HubSpot</span></div><span class="open">Open demo →</span></div></a>
-      <a class="work reveal" href="demos/automation.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-automation.jpg" alt="Follow-Up Automation"></div><div class="cap"><h3>Follow-Up Automation</h3><p>Watch the workflow run step by step</p><div class="tags"><span>Workflows</span><span>SMS</span><span>Email</span><span>Integrations</span></div><span class="open">Open demo →</span></div></a>
-      <a class="work reveal" href="demos/chatbot.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-chatbot.jpg" alt="AI Chatbot"></div><div class="cap"><h3>AI Chatbot</h3><p>Chat with it: it answers and books</p><div class="tags"><span>AI Chatbot</span><span>WhatsApp</span></div><span class="open">Open demo →</span></div></a>
+    <div class="stats rv">
+      <div class="stat"><b data-n="100" data-s="+">0</b><span>AI videos &amp; ads delivered</span></div>
+      <div class="stat"><b data-n="35" data-s="+">0</b><span>CRM &amp; automation workflows</span></div>
+      <div class="stat"><b data-n="9">0</b><span>Growth services, one partner</span></div>
+      <div class="stat"><b data-n="24" data-s="/7">0</b><span>Your systems keep working</span></div>
     </div>
   </div>
 </section>
 
-<!-- 3. PORTFOLIO: WEBSITES, ADS & CONTENT -->
-<section id="websites">
+<!-- SHOWREEL / FEATURED -->
+<section id="showreel" style="padding-top:20px">
   <div class="wrap">
-    <p class="eyebrow reveal">Portfolio</p>
-    <h2 class="reveal">Websites, Ads &amp; Content</h2>
-    <div class="gallery two">
-      <a class="work reveal" href="demos/landing.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-landing.jpg" alt="Landing Page & Lead Capture"></div><div class="cap"><h3>Landing Page & Lead Capture</h3><p>Booking form that sends leads to the CRM</p><div class="tags"><span>Website</span><span>Lead Generation</span></div><span class="open">Open demo →</span></div></a>
-      <a class="work reveal" href="demos/ads.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-ads.jpg" alt="Google & Meta Ads"></div><div class="cap"><h3>Google & Meta Ads</h3><p>Ad designs and campaign dashboard</p><div class="tags"><span>Meta Ads</span><span>Google Ads</span></div><span class="open">Open demo →</span></div></a>
-      <a class="work reveal" href="demos/social.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-social.jpg" alt="Social Media"></div><div class="cap"><h3>Social Media</h3><p>Post designs and content calendar</p><div class="tags"><span>Instagram</span><span>Facebook</span><span>TikTok</span></div><span class="open">Open demo →</span></div></a>
-      <a class="work reveal" href="demos/video.html"><span class="pill">▶ Live demo</span><div class="thumb"><img src="images/work-video.jpg" alt="AI Promo Video"></div><div class="cap"><h3>AI Promo Video</h3><p>15-second ad for Reels and TikTok</p><div class="tags"><span>AI Video</span></div><span class="open">Open demo →</span></div></a>
+    <div class="head">
+      <div><span class="eyebrow rv">Featured Film</span><h2 class="split">Cinematic AI commercials, <em>made to sell.</em></h2></div>
+      <p class="rv d2">Premium brand films and ads with a studio look, made in days instead of weeks. Turn the sound on. Every piece is scripted, generated, edited, scored and finished by me.</p>
+    </div>
+    <div class="film rv" data-feature="356">
+      <img src="media/p/356.jpg" alt="Luxury serum commercial">
+      <span class="play">▶</span>
+      <div class="cap"><small>AI Commercial · 1:02</small><h3>Luxury Serum — Cinematic Commercial</h3></div>
+      <div class="sound"><span class="eq"><i></i><i></i><i></i><i></i></span>Best with sound</div>
     </div>
   </div>
 </section>
 
-<!-- 4. SERVICES -->
+<!-- VIDEO WORK -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">AI Video Portfolio</span><h2 class="split">Ads, brand films &amp; <em>animated stories.</em></h2></div>
+      <a class="more rv" href="videos.html">View all 39 videos →</a>
+    </div>
+    <div class="vgrid" id="homeVideos"></div>
+    <div style="text-align:center;margin-top:56px" class="rv"><a class="btn btn-line" href="videos.html">Explore the Full Video Gallery →</a></div>
+  </div>
+</section>
+
+<!-- CLIENT WORK -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Client Work</span><h2 class="split">Work delivered for <em>real brands.</em></h2></div>
+      <a class="more rv" href="clients.html">See client projects →</a>
+    </div>
+    <div class="cases">
+      <a class="case rv" href="clients.html#frostbuddy">
+        <div class="vcard" style="aspect-ratio:4/3"><img src="media/w/1-t.jpg" alt="FrostBuddy" style="object-position:center 30%"><span class="mini">→</span></div>
+        <div class="body"><small>Product · E-commerce</small><h3>FrostBuddy</h3><p>A holiday campaign for an insulated bottle brand: AI product ads, close-ups and a seasonal key visual built to sell.</p><div class="tags"><span>AI Video Ads</span><span>Holiday Campaign</span><span>Social Creative</span></div></div>
+      </a>
+      <a class="case rv d1" href="clients.html#longbourn">
+        <div class="vcard" style="aspect-ratio:4/3"><img src="media/p/4.jpg" alt="Longbourn Handcrafted"><span class="mini">→</span></div>
+        <div class="body"><small>Handcrafted Goods · Retail</small><h3>Longbourn Handcrafted</h3><p>A Christmas promo film plus a complete digital plan: website, AI promo videos, SEO foundations and tracking.</p><div class="tags"><span>AI Promo Film</span><span>Website</span><span>SEO &amp; Tracking</span></div></div>
+      </a>
+      <a class="case rv d2" href="clients.html#ventureframe">
+        <div class="vcard" style="aspect-ratio:4/3"><img src="media/p/332.jpg" alt="VentureFrame"><span class="mini">→</span></div>
+        <div class="body"><small>B2B · Business Services</small><h3>VentureFrame</h3><p>A story-led brand promo that speaks to growing business owners at the moment they're ready to scale.</p><div class="tags"><span>Brand Film</span><span>Storytelling</span><span>Voice &amp; Music</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">CRM &amp; Automation</span><h2 class="split">Real workflows from <em>inside the platforms.</em></h2></div>
+      <p class="rv d2">Lead capture, instant follow-up, appointment booking, pipeline automation and AI agents, built in GoHighLevel, HubSpot and n8n. Click any workflow to inspect it.</p>
+    </div>
+    <div class="shots" id="homeShots"></div>
+    <div style="text-align:center;margin-top:56px" class="rv"><a class="btn btn-line" href="automations.html">View All Automation Work →</a></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
 <section id="services">
   <div class="wrap">
-    <p class="eyebrow">Services</p>
-    <h2>What I Do</h2>
-    <div class="svc">
-      <div><span>⚙️</span>GoHighLevel &amp; HubSpot CRM</div>
-      <div><span>🖥️</span>Websites &amp; Landing Pages</div>
-      <div><span>📈</span>Google &amp; Meta Ads</div>
-      <div><span>🎯</span>Lead Generation</div>
-      <div><span>🤖</span>AI Chatbots</div>
-      <div><span>🔁</span>Sales &amp; Marketing Automation</div>
-      <div><span>🔗</span>App Integrations</div>
-      <div><span>🎬</span>AI Video Generation</div>
-      <div><span>📱</span>Social Media Management</div>
+    <div class="head">
+      <div><span class="eyebrow rv">Expertise</span><h2 class="split">One partner for your <em>entire growth engine.</em></h2></div>
+      <p class="rv d2">No juggling five freelancers. I design, build and connect every piece, so your marketing, sales and follow-up work as one system.</p>
+    </div>
+    <div class="services">
+      <div class="svc rv"><span class="n">01</span><span class="ar">→</span><h3>GoHighLevel &amp; HubSpot CRM</h3><p>Pipelines, custom fields, calendars and dashboards. A CRM your team actually uses and that never forgets a lead.</p></div>
+      <div class="svc rv d1"><span class="n">02</span><span class="ar">→</span><h3>Sales &amp; Marketing Automation</h3><p>Instant SMS, email and WhatsApp follow-up, reminders, nurture sequences and missed-call text-back that run 24/7.</p></div>
+      <div class="svc rv d2"><span class="n">03</span><span class="ar">→</span><h3>AI Chatbots &amp; Voice Agents</h3><p>AI assistants that answer, qualify and book appointments on your website, Instagram, Facebook and phone line.</p></div>
+      <div class="svc rv"><span class="n">04</span><span class="ar">→</span><h3>AI Video Generation</h3><p>Cinematic commercials, UGC-style ads, explainers and animated stories with voice, music and captions, delivered fast.</p></div>
+      <div class="svc rv d1"><span class="n">05</span><span class="ar">→</span><h3>Websites &amp; Landing Pages</h3><p>Fast, elegant, mobile-first pages designed around one goal: turning visitors into booked calls and paying customers.</p></div>
+      <div class="svc rv d2"><span class="n">06</span><span class="ar">→</span><h3>Google &amp; Meta Ads</h3><p>Campaigns, creative and conversion tracking, connected to your CRM so every lead and sale can be followed.</p></div>
+      <div class="svc rv"><span class="n">07</span><span class="ar">→</span><h3>Lead Generation</h3><p>Targeted prospect lists, lead magnets, funnels and outreach systems that keep your pipeline full.</p></div>
+      <div class="svc rv d1"><span class="n">08</span><span class="ar">→</span><h3>Social Media Management</h3><p>Content strategy, scroll-stopping posts and video, plus AI-assisted publishing across every platform.</p></div>
+      <div class="svc rv d2"><span class="n">09</span><span class="ar">→</span><h3>App Integrations</h3><p>Your CRM, forms, payments, calendars, email and spreadsheets connected with n8n, Zapier, Make and APIs.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 5. CONTACT -->
-<section id="contact">
-  <div class="wrap contact">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Let's Work Together</h2>
-      <p class="lead">Tell me about your business.</p>
-      <a class="mail" href="mailto:joshuacog331@gmail.com">✉️ joshuacog331@gmail.com</a>
+<!-- PROCESS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">How We Work</span><h2 class="split">A clear path from <em>first call to results.</em></h2></div></div>
+    <div class="steps">
+      <div class="step rv"><div class="dot">I</div><h4>Discovery</h4><p>We map your offer, your customers and where leads and time are being lost today.</p></div>
+      <div class="step rv d1"><div class="dot">II</div><h4>Blueprint</h4><p>A written plan covering systems, automations, content and timeline. No surprises.</p></div>
+      <div class="step rv d2"><div class="dot">III</div><h4>Build &amp; Launch</h4><p>I build, test every path end-to-end and launch with your team fully onboarded.</p></div>
+      <div class="step rv d3"><div class="dot">IV</div><h4>Optimise</h4><p>We review the numbers, refine what converts and scale what works.</p></div>
     </div>
-    <form action="mailto:joshuacog331@gmail.com" method="post" enctype="text/plain">
-      <label>Name<input name="name" required></label>
-      <label>Email<input type="email" name="email" required></label>
-      <label>Service
-        <select name="service">
-          <option>CRM Setup</option><option>Website / Landing Page</option><option>Ads</option>
-          <option>AI Chatbot</option><option>Automation</option><option>Social Media</option><option>Not sure yet</option>
-        </select>
-      </label>
-      <label>Message<textarea name="message"></textarea></label>
-      <button type="submit" class="btn btn-primary">Send</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+    <div class="pic rv"><img src="media/joshua-portrait.jpg" alt="Joshua Ikujuni"></div>
+    <div>
+      <span class="eyebrow rv">About</span>
+      <h2 class="h2 split">Systems-minded. <em>Creative</em> at heart.</h2>
+      <p class="rv d1">I sit where <b>technology, marketing and storytelling</b> meet. One day I'm designing a multi-branch GoHighLevel nurture engine. The next I'm directing a cinematic AI commercial for a product launch.</p>
+      <p class="rv d2">My clients get one partner who understands the whole customer journey, from the first ad they see to the automated follow-up that closes the sale. <b>Clean builds, clear communication and work delivered on time.</b></p>
+      <div class="sig rv d3">Joshua Ikujuni Ayobamidele</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Interactive</span><h2 class="split">Try my systems <em>live.</em></h2></div>
+      <a class="more rv" href="demos.html">Open all live demos →</a>
+    </div>
+    <div class="demos">
+      <a class="demo rv" href="demos/crm.html"><img src="images/work-crm.jpg" alt=""><div><small>Live demo</small><h4>Drag-and-drop CRM Pipeline</h4></div></a>
+      <a class="demo rv d1" href="demos/automation.html"><img src="images/work-automation.jpg" alt=""><div><small>Live demo</small><h4>Automation Workflow Builder</h4></div></a>
+      <a class="demo rv d2" href="demos/chatbot.html"><img src="images/work-chatbot.jpg" alt=""><div><small>Live demo</small><h4>AI Booking Chatbot</h4></div></a>
+      <a class="demo rv d3" href="demos/ads.html"><img src="images/work-ads.jpg" alt=""><div><small>Live demo</small><h4>Ads Performance Dashboard</h4></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <video src="media/reel.mp4" autoplay muted loop playsinline></video>
+  <div class="wrap">
+    <span class="eyebrow rv">Let's Build</span>
+    <h2 class="split">Your next growth chapter <em>starts with one call.</em></h2>
+    <p class="rv d2">Tell me where you want your business to be in 90 days. I'll show you the system that gets you there.</p>
+    <a class="btn btn-gold rv d3" href="#contact">Start Your Project →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap contact">
+    <div class="info">
+      <span class="eyebrow rv">Contact</span>
+      <h2 class="h2 split">Let's talk about <em>your business.</em></h2>
+      <a class="mail rv d1" href="mailto:joshuacog331@gmail.com?subject=Project%20enquiry">joshuacog331@gmail.com</a>
+      <ul class="rv d2">
+        <li><b>Response</b>Within 24 hours</li>
+        <li><b>Availability</b>Taking new projects now</li>
+        <li><b>Works with</b>Clients worldwide, remote</li>
+      </ul>
+    </div>
+    <form class="f rv d1" id="cform">
+      <div class="row"><label>Your name<input name="name" required></label><label>Email<input type="email" name="email" required></label></div>
+      <div class="row"><label>Company<input name="company"></label>
+        <label>I need help with<select name="service"><option>CRM Setup (GoHighLevel / HubSpot)</option><option>Automation &amp; AI Chatbots</option><option>AI Video Ads</option><option>Website / Landing Page</option><option>Google &amp; Meta Ads</option><option>Lead Generation</option><option>Social Media Management</option><option>Complete Growth System</option></select></label></div>
+      <label>Tell me about your project<textarea name="msg" required></textarea></label>
+      <button class="btn btn-gold" type="submit" style="justify-self:start">Send Enquiry →</button>
     </form>
   </div>
 </section>
 
-<footer>© 2026 Joshua Ikujuni Ayobamidele · Demo projects use a fictional business and sample data</footer>
+<script src="assets/site.js"></script>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal,.svc div").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%3)*0.12+"s";io.observe(el)});
+const homeV=[356,365,383,370,348,364].map(id=>V.find(v=>v[0]===id));
+fill('#homeVideos',homeV.map(vcard).join(''));
+const ALL=[...SHOTS.ghl,...SHOTS.hubspot,...SHOTS.n8n];
+const hs=[[65,'n8n',1],[47,'GoHighLevel'],[12,'HubSpot'],[70,'n8n',1],[50,'GoHighLevel'],[13,'HubSpot']].map(([id,t,d])=>[ALL.find(s=>s[0]===id),t,d]);
+fill('#homeShots',hs.map(([s,t,d],i)=>shot(s,i,t,d)).join(''));
+bindShots(document.getElementById('homeShots'),hs.map(x=>x[0]),'Workflow');
+document.querySelector('.film').onclick=()=>openLB([V.find(v=>v[0]===356)],0,'v');
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  location.href=`mailto:joshuacog331@gmail.com?subject=${encodeURIComponent('New project: '+f.get('service')+' — '+f.get('name'))}&body=${encodeURIComponent(`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nCompany: ${f.get('company')}\nService: ${f.get('service')}\n\n${f.get('msg')}`)}`};
+refresh();
 </script>
 </body>
 </html>

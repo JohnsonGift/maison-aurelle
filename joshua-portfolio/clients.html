@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Work — Joshua Ikujuni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="phero"><div class="wrap">
+  <span class="eyebrow rv">Client Work</span>
+  <h1 class="split">Real brands. <em>Real campaigns.</em></h1>
+  <p class="rv d2">A closer look at projects delivered for clients: the brief, what I built and the final creative. Click any video to watch it with sound.</p>
+</div></section>
+
+<section id="frostbuddy">
+  <div class="wrap about" style="align-items:start">
+    <div>
+      <span class="eyebrow rv">Case 01 · Product &amp; E-commerce</span>
+      <h2 class="h2 split">FrostBuddy <em>Bottle Buddy</em></h2>
+      <p class="rv d1"><b>The brief:</b> launch a holiday collection for an insulated, leak-proof bottle with festive creative that feels premium and drives shoppers to buy.</p>
+      <p class="rv d2"><b>What I delivered:</b> a set of vertical AI product ads for Reels, TikTok and Stories, cinematic close-ups that show off the design, and a seasonal key visual for social and the online store.</p>
+      <div class="tags rv d3"><span>AI Product Ads</span><span>9:16 Social Video</span><span>Key Visual</span><span>Holiday Campaign</span></div>
+    </div>
+    <div class="vgrid rv d1" style="grid-template-columns:1fr 1fr"><div class="vcard tall" id="fbpost" style="cursor:zoom-in"><img src="media/w/1-t.jpg" alt="FrostBuddy holiday key visual" style="object-position:top"><span class="mini">⤢</span><div class="meta"><small>Client Project</small><h4>Holiday Key Visual</h4></div></div><div id="fb" style="display:contents"></div></div>
+  </div>
+</section>
+
+<section id="longbourn" class="alt">
+  <div class="wrap about">
+    <div class="film rv" id="lbf" style="aspect-ratio:16/9"><img src="media/p/4.jpg" alt="Longbourn Christmas promo"><span class="play">▶</span><div class="cap"><small>Client Film · 0:20</small><h3>Christmas Promo</h3></div></div>
+    <div>
+      <span class="eyebrow rv">Case 02 · Handcrafted Retail</span>
+      <h2 class="h2 split">Longbourn <em>Handcrafted</em></h2>
+      <p class="rv d1"><b>The brief:</b> bring the brand's website, promo videos and social channels together, so that seasonal attention turns into store visits and sales.</p>
+      <p class="rv d2"><b>What I delivered:</b> a warm, story-led Christmas promo film and a full digital proposal covering a modern mobile-friendly website, AI promo video content, connected social links, SEO foundations and visitor tracking.</p>
+      <div class="tags rv d3"><span>AI Promo Film</span><span>Website Strategy</span><span>SEO Foundations</span><span>Analytics &amp; Tracking</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ventureframe">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow rv">Case 03 · Business Services</span>
+      <h2 class="h2 split">Venture<em>Frame</em></h2>
+      <p class="rv d1"><b>The brief:</b> a brand film that speaks directly to business owners who have outgrown their current setup and are ready for the next level.</p>
+      <p class="rv d2"><b>What I delivered:</b> a cinematic, dialogue-led AI promo with on-screen captions, voice and music, built for LinkedIn, YouTube and the website.</p>
+      <div class="tags rv d3"><span>Brand Film</span><span>Scriptwriting</span><span>Captions &amp; Voice</span></div>
+    </div>
+    <div class="film rv d1" id="vff" style="aspect-ratio:16/9"><img src="media/p/332.jpg" alt="VentureFrame promo"><span class="play">▶</span><div class="cap"><small>Client Film · 0:15</small><h3>Business Promo</h3></div></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">More Brand Work</span><h2 class="split">Product commercials <em>&amp; brand ads.</em></h2></div><a class="more rv" href="videos.html">All videos →</a></div>
+    <div class="vgrid" id="more"></div>
+  </div>
+</section>
+<section class="cta">
+  <video src="media/reel.mp4" autoplay muted loop playsinline></video>
+  <div class="wrap">
+    <span class="eyebrow rv">Let's Build</span>
+    <h2 class="split">Want work like this <em>for your brand?</em></h2>
+    <p class="rv d2">Tell me about your business and goals. I'll reply within 24 hours with ideas and next steps.</p>
+    <a class="btn btn-gold rv d3" href="mailto:joshuacog331@gmail.com?subject=Project%20enquiry">Email joshuacog331@gmail.com →</a>
+  </div>
+</section>
+<script src="assets/site.js"></script>
+<script>
+const g=ids=>ids.map(id=>V.find(v=>v[0]===id));
+const fbl=g([0,3,2]);fill('#fb',fbl.map(vcard).join(''));bindVideos(document.getElementById('fb'),fbl);
+const ml=g([462,463,410,333,358,365]);fill('#more',ml.map(vcard).join(''));bindVideos(document.getElementById('more'),ml);
+document.getElementById('lbf').onclick=()=>openLB(g([4]),0,'v');
+document.getElementById('vff').onclick=()=>openLB(g([332]),0,'v');
+document.getElementById('fbpost').onclick=()=>openLB([[1,'FrostBuddy — Holiday Key Visual','Client Project']],0,'i');
+refresh();
+</script>
+</body></html>

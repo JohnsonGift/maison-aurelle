@@ -99,7 +99,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <header class="nav"><div class="wrap">
  <a class="brand" href="index.html"><span class="mono">JI</span><span>Joshua Ikujuni</span></a>
  <nav class="links">${PAGES.map(([h,t])=>`<a href="${h}" class="${h===here?'on':''}">${t}</a>`).join('')}<a href="index.html#contact">Contact</a></nav>
- <a class="btn btn-gold btn-sm" href="index.html#contact">Book a Call</a>
+ <a class="btn btn-gold btn-sm" href="https://calendly.com/joshuacog331" target="_blank" rel="noopener">Book a Call</a>
  <button class="burger" aria-label="Menu">☰</button>
 </div></header>`);
 document.body.insertAdjacentHTML('beforeend',`

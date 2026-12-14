@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Chatbot Demo | Joshua Ikujuni</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:linear-gradient(135deg,#0f1f3d,#2f5bea)}
+.wrapc{display:flex;justify-content:center;padding:30px 16px}
+.chat{width:100%;max-width:400px;height:620px;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ch{background:#0f1f3d;color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:#2f5bea;display:grid;place-items:center;font-size:1.2rem}
+.ch b{display:block}.ch small{color:#7ee2a8;font-size:.78rem}
+.msgs{flex:1;overflow-y:auto;padding:16px;background:#f4f6fb}
+.m{max-width:80%;padding:10px 14px;border-radius:16px;margin-bottom:10px;font-size:.9rem;animation:fadeUp .3s both}
+.bot{background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.me{background:#2f5bea;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;background:#9aa4b8;border-radius:50%;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px)}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid #e3e7ef}
+.quick button{border:1.5px solid #2f5bea;color:#2f5bea;background:#fff;padding:7px 12px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.quick button:hover{background:#2f5bea;color:#fff}
+form{display:flex;border-top:1px solid #e3e7ef}
+input{flex:1;border:0;padding:14px;font:inherit;outline:none}
+form button{border:0;background:#2f5bea;color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+.demo-note{color:#dfe6f7}
+</style></head><body>
+<div class="topbar"><span>Demo built by <b>Joshua Ikujuni</b></span><a href="../index.html#work">← Back</a></div>
+<div class="wrapc"><div class="chat">
+  <div class="ch"><div class="av">🤖</div><div><b>FreshFold Assistant</b><small>● Online 24/7</small></div></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form onsubmit="send(event)"><input id="inp" placeholder="Type a message…"><button>➤</button></form>
+</div></div>
+<p class="demo-note">Try it: tap a button or type a question. Demo of an AI chatbot for a laundry business (website, WhatsApp, Instagram).</p>
+<script>
+const R=[
+ [/price|cost|how much/i,"Wash & Fold is ₦1,500 per kg 🧺 Dry cleaning starts at ₦2,000 per item. Want to book a pickup?",["Book a pickup","Opening hours"]],
+ [/open|hour|time/i,"We're open 24 hours, 7 days a week 🌙 Drop off any time, or we can pick up from your home.",["Book a pickup","Prices"]],
+ [/book|pickup|pick up|yes/i,"Great! What day works for your pickup?",["Today","Tomorrow"]],
+ [/today|tomorrow/i,"Perfect ✅ What's your name and phone number? I'll confirm by SMS.",[]],
+ [/\d{5,}|my name|i am|i'm/i,"Booked! 🎉 You'll get an SMS confirmation now and a reminder before the driver arrives. Anything else?",["Prices","Talk to a human"]],
+ [/human|agent|person|staff/i,"No problem 👋 I've notified our team. Someone will reply within 5 minutes.",["Prices"]],
+ [/deliver|location|where/i,"We deliver within 10km for free 🚚 Want to book a pickup?",["Book a pickup"]],
+ [/hi|hello|hey/i,"Hi there! 👋 How can I help you today?",["Prices","Opening hours","Book a pickup"]]];
+const msgs=document.getElementById("msgs"),quick=document.getElementById("quick");
+function add(t,who){const d=document.createElement("div");d.className="m "+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9}
+function bot(t,q){const d=document.createElement("div");d.className="m bot";d.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';msgs.appendChild(d);msgs.scrollTop=1e9;quick.innerHTML="";
+ setTimeout(()=>{d.remove();add(t,"bot");setQ(q)},900)}
+function setQ(q){quick.innerHTML="";q.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>user(x);quick.appendChild(b)})}
+function user(t){add(t,"me");const r=R.find(r=>r[0].test(t));if(r)bot(r[1],r[2]);else bot("Good question! Let me connect you with our team, or you can ask about prices, hours or booking 😊",["Prices","Opening hours","Book a pickup"])}
+function send(e){e.preventDefault();const i=document.getElementById("inp");if(i.value.trim()){user(i.value.trim());i.value=""}}
+bot("Hi 👋 Welcome to FreshFold Laundry! I can help with prices, opening hours and booking a pickup.",["Prices","Opening hours","Book a pickup"]);
+</script></body></html>

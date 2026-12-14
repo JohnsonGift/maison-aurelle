@@ -1,0 +1,9 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a2233;background:#f4f6fb;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.topbar{background:#0f1f3d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:.85rem;position:sticky;top:0;z-index:100}
+.topbar a{background:#2f5bea;padding:7px 14px;border-radius:8px;font-weight:600}
+.topbar b{color:#7fa0ff}
+.demo-note{font-size:.75rem;color:#5b6578;text-align:center;padding:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .6s ease both}

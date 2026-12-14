@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Pipeline Demo | Joshua Ikujuni</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 44px)}
+.side{background:#14213d;color:#c9d3ea;padding:18px 12px}
+.side .brand{color:#fff;font-weight:800;margin:0 8px 22px;font-size:1.05rem}
+.side div.item{padding:10px 12px;border-radius:8px;margin-bottom:4px;font-size:.9rem;cursor:pointer}
+.side div.item.on,.side div.item:hover{background:#24365f;color:#fff}
+main{padding:24px;overflow:auto}
+h1{font-size:1.4rem;color:#0f1f3d;margin-bottom:4px}
+.sub{color:#5b6578;font-size:.9rem;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border-radius:12px;padding:16px;border:1px solid #e3e7ef}
+.stat small{color:#5b6578;font-size:.78rem}
+.stat b{display:block;font-size:1.5rem;color:#0f1f3d}
+.board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:14px}
+.col{background:#e9edf5;border-radius:12px;padding:10px;min-height:340px;transition:.2s}
+.col.over{background:#dbe5ff}
+.col h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#3b4560;display:flex;justify-content:space-between;margin:4px 4px 10px}
+.col h3 span{background:#fff;border-radius:999px;padding:0 8px}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:grab;border-left:4px solid #2f5bea;animation:fadeUp .4s both}
+.card:active{cursor:grabbing}
+.card b{font-size:.9rem;display:block}
+.card small{color:#5b6578;font-size:.78rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tag{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.t1{background:#e8eefc;color:#2f5bea}.t2{background:#fff3df;color:#a35b00}.t3{background:#e3f7ec;color:#16794a}
+.amt{font-weight:700;font-size:.85rem;color:#0f1f3d}
+.toast{position:fixed;bottom:20px;right:20px;background:#16794a;color:#fff;padding:12px 18px;border-radius:10px;font-size:.88rem;opacity:0;transform:translateY(10px);transition:.3s}
+.toast.show{opacity:1;transform:none}
+.add{background:#2f5bea;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;float:right;font:inherit;font-weight:600}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="topbar"><span>Demo built by <b>Joshua Ikujuni</b></span><a href="../index.html#work">← Back</a></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand">⚡ FreshFold CRM</div>
+    <div class="item">📊 Dashboard</div><div class="item">👥 Contacts</div>
+    <div class="item on">🧲 Opportunities</div><div class="item">📅 Calendar</div>
+    <div class="item">💬 Conversations</div><div class="item">⚙️ Automations</div><div class="item">⭐ Reviews</div>
+  </aside>
+  <main>
+    <button class="add" onclick="addLead()">+ New Lead</button>
+    <h1>Sales Pipeline</h1>
+    <p class="sub">Drag a lead to move it to the next stage.</p>
+    <div class="stats">
+      <div class="stat"><small>Total Leads</small><b id="sTotal">0</b></div>
+      <div class="stat"><small>Pipeline Value</small><b id="sValue">₦0</b></div>
+      <div class="stat"><small>Booked</small><b id="sBooked">0</b></div>
+      <div class="stat"><small>Won</small><b id="sWon">0</b></div>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="demo-note">Interactive demo with sample data. Pipeline layout as set up in GoHighLevel / HubSpot.</p>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const stages=["New Lead","Contacted","Booked","Showed","Won"];
+let leads=[
+ {n:"Ada Okafor",s:"Facebook Ad",v:45000,st:0,t:"t1"},{n:"Tunde Bello",s:"Website Form",v:30000,st:0,t:"t2"},
+ {n:"Grace Musa",s:"Instagram DM",v:60000,st:1,t:"t1"},{n:"Kelechi Obi",s:"Google Ad",v:25000,st:1,t:"t3"},
+ {n:"Samuel Adeyemi",s:"Chatbot",v:80000,st:2,t:"t3"},{n:"Ruth Bassey",s:"Referral",v:40000,st:3,t:"t2"},
+ {n:"Ifeoma Eze",s:"Website Form",v:55000,st:4,t:"t1"}];
+const extra=["Chidi Nwosu","Zainab Lawal","Peter Ojo","Amaka Uche"];let drag=null;
+function money(x){return "₦"+x.toLocaleString()}
+function render(){
+ const b=document.getElementById("board");b.innerHTML="";
+ stages.forEach((s,i)=>{const c=document.createElement("div");c.className="col";
+  const L=leads.filter(l=>l.st===i);
+  c.innerHTML=`<h3>${s}<span>${L.length}</span></h3>`;
+  L.forEach(l=>{const d=document.createElement("div");d.className="card";d.draggable=true;
+   d.innerHTML=`<b>${l.n}</b><small>${l.s}</small><div class="row"><span class="tag ${l.t}">${l.s.split(" ")[0]}</span><span class="amt">${money(l.v)}</span></div>`;
+   d.ondragstart=()=>drag=l;d.onclick=()=>{if(l.st<4){l.st++;moved(l)}};c.appendChild(d)});
+  c.ondragover=e=>{e.preventDefault();c.classList.add("over")};c.ondragleave=()=>c.classList.remove("over");
+  c.ondrop=()=>{if(drag){drag.st=i;moved(drag);drag=null}};b.appendChild(c)});
+ count("sTotal",leads.length,"");count("sValue",leads.reduce((a,l)=>a+l.v,0),"₦");
+ count("sBooked",leads.filter(l=>l.st>=2).length,"");count("sWon",leads.filter(l=>l.st===4).length,"");}
+function count(id,to,p){const el=document.getElementById(id);let f=0;const step=Math.max(1,Math.ceil(to/25));
+ clearInterval(el._t);el._t=setInterval(()=>{f=Math.min(to,f+step);el.textContent=p?money(f):f;if(f>=to)clearInterval(el._t)},20)}
+function moved(l){render();toast(`✅ ${l.n} moved to "${stages[l.st]}". Automation: SMS + email sent`)}
+function addLead(){const n=extra.shift()||"New Contact";leads.push({n,s:"Website Form",v:35000,st:0,t:"t2"});render();toast(`🧲 New lead: ${n}. Instant reply sent in 5 seconds`)}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600)}
+render();
+</script></body></html>

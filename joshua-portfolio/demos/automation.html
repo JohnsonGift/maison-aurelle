@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation Workflow Demo | Joshua Ikujuni</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#f4f6fb;background-image:radial-gradient(#d5dbe8 1px,transparent 1px);background-size:20px 20px}
+.head{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:24px auto 10px;padding:0 20px}
+h1{font-size:1.35rem;color:#0f1f3d}
+.status{font-size:.8rem;font-weight:700;color:#16794a;background:#e3f7ec;padding:4px 10px;border-radius:999px}
+.run{background:#2f5bea;color:#fff;border:0;padding:11px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.flow{max-width:460px;margin:20px auto 40px;padding:0 20px;display:flex;flex-direction:column;align-items:center}
+.node{width:100%;background:#fff;border:2px solid #e3e7ef;border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.node .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;flex:none}
+.node b{display:block;font-size:.92rem}
+.node small{color:#5b6578;font-size:.8rem}
+.node.active{border-color:#2f5bea;box-shadow:0 0 0 6px rgba(47,91,234,.15);transform:scale(1.03)}
+.node.done{border-color:#16a34a}
+.node.done::after{content:"✓";margin-left:auto;color:#16a34a;font-weight:800}
+.line{width:3px;height:34px;background:#cfd6e4;position:relative;overflow:hidden}
+.line.go::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:#2f5bea;animation:flow .5s forwards}
+@keyframes flow{to{top:0}}
+.trig .ic{background:#fff3df}.act .ic{background:#e8eefc}.wait .ic{background:#f1f3f7}.cond .ic{background:#fde8ec}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.apps{max-width:900px;margin:0 auto 30px;padding:0 20px;text-align:center}
+.apps h2{font-size:1rem;color:#0f1f3d;margin-bottom:12px}
+.apps div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.apps span{background:#fff;border:1px solid #e3e7ef;padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+</style></head><body>
+<div class="topbar"><span>Demo built by <b>Joshua Ikujuni</b></span><a href="../index.html#work">← Back</a></div>
+<div class="head"><div><h1>New Lead Follow-Up Workflow</h1><span class="status">● Published</span></div><button class="run" onclick="run()">▶ Run Test</button></div>
+<div class="flow" id="flow">
+  <div class="node trig"><div class="ic">⚡</div><div><b>Trigger: Form Submitted</b><small>Website, Facebook Lead Ad or chatbot</small></div></div>
+  <div class="line"></div>
+  <div class="node act"><div class="ic">👤</div><div><b>Create / Update Contact</b><small>Add to pipeline → "New Lead"</small></div></div>
+  <div class="line"></div>
+  <div class="node act"><div class="ic">💬</div><div><b>Send SMS</b><small>"Hi {{first_name}}, thanks for reaching out!"</small></div></div>
+  <div class="line"></div>
+  <div class="node act"><div class="ic">✉️</div><div><b>Send Email</b><small>Welcome email + booking link</small></div></div>
+  <div class="line"></div>
+  <div class="node wait"><div class="ic">⏳</div><div><b>Wait 1 Day</b><small>Give the lead time to book</small></div></div>
+  <div class="line"></div>
+  <div class="node cond"><div class="ic">🔀</div><div><b>If / Else: Booked?</b><small>Check the calendar</small></div></div>
+  <div class="line"></div>
+  <div class="split">
+    <div class="node act"><div class="ic">📅</div><div><b>Yes: Reminder</b><small>SMS 2 hrs before</small></div></div>
+    <div class="node act"><div class="ic">🔁</div><div><b>No: Follow-up</b><small>Send offer + notify team</small></div></div>
+  </div>
+</div>
+<div class="apps"><h2>Connected apps</h2><div><span>GoHighLevel</span><span>HubSpot</span><span>Facebook Lead Ads</span><span>Google Sheets</span><span>Gmail</span><span>WhatsApp</span><span>Stripe</span><span>Zapier</span><span>Slack</span></div></div>
+<p class="demo-note">Interactive demo of a workflow built in GoHighLevel / HubSpot. Press "Run Test" to watch it run.</p>
+<script>
+function run(){const items=[...document.querySelectorAll("#flow > .node, #flow > .line, #flow .split .node")];
+ items.forEach(e=>e.classList.remove("active","done","go"));let i=0;
+ (function step(){if(i>0){const p=items[i-1];p.classList.remove("active");if(p.classList.contains("node"))p.classList.add("done")}
+  if(i>=items.length)return;const e=items[i];
+  if(e.classList.contains("line")){e.classList.add("go");i++;setTimeout(step,450)}
+  else{e.classList.add("active");i++;setTimeout(step,700)}})();}
+setTimeout(run,700);
+</script></body></html>

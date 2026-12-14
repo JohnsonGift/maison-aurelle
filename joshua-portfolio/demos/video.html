@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Promo Video Demo | Joshua Ikujuni</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#0b1220;color:#fff}
+.wrap{max-width:420px;margin:0 auto;padding:24px 16px;text-align:center}
+.player{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 24px;text-align:left}
+.scene.on{opacity:1}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 4s linear}
+.scene.on img{transform:scale(1)}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.85));z-index:1}
+.scene h2{position:relative;z-index:2;font-size:2rem;line-height:1.1;opacity:0;transform:translateY(20px);transition:.6s .4s}
+.scene p{position:relative;z-index:2;opacity:0;transform:translateY(20px);transition:.6s .7s;color:#dbe4f7}
+.scene.on h2,.scene.on p{opacity:1;transform:none}
+.grad1{background:linear-gradient(160deg,#2f5bea,#0f1f3d)}.grad2{background:linear-gradient(160deg,#16794a,#0f1f3d)}
+.prog{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:5}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:#fff}
+.cap{position:absolute;top:26px;left:12px;z-index:5;font-size:.72rem;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px}
+.btn{margin-top:18px;background:#2f5bea;border:0;color:#fff;padding:12px 22px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.info{color:#9eabc7;font-size:.85rem;margin-top:16px}
+</style></head><body>
+<div class="topbar"><span>Demo built by <b>Joshua Ikujuni</b></span><a href="../index.html#work">← Back</a></div>
+<div class="wrap">
+ <h1 style="font-size:1.3rem;margin-bottom:6px">AI Promo Video: FreshFold Laundry</h1>
+ <p class="info" style="margin:0 0 16px">15-second vertical ad for Reels, TikTok &amp; Shorts</p>
+ <div class="player" id="pl">
+  <div class="prog" id="prog"></div><span class="cap">🔊 AI voiceover</span>
+  <div class="scene"><img src="../images/web-laundry.jpg" alt=""><h2>Laundry piling up?</h2><p>We've got you. 24/7.</p></div>
+  <div class="scene grad1"><h2>We pick up 🚚</h2><p>From your home or office, any time.</p></div>
+  <div class="scene"><img src="../images/web-responsive.jpg" alt=""><h2>Book in 30 seconds</h2><p>Online, WhatsApp or our chatbot.</p></div>
+  <div class="scene grad2"><h2>Fresh &amp; delivered ✨</h2><p>Clean, folded, back in 24 hours.</p></div>
+  <div class="scene grad1"><h2>FreshFold Laundry</h2><p>Book your free pickup today →</p></div>
+ </div>
+ <button class="btn" onclick="play()">↻ Replay</button>
+ <p class="info">Demo of an AI-generated short video: script, scenes, captions and voiceover.</p>
+</div>
+<script>
+const sc=[...document.querySelectorAll(".scene")],pr=document.getElementById("prog");
+pr.innerHTML=sc.map(()=>"<i><b></b></i>").join("");const bars=[...pr.querySelectorAll("b")];let tm=[];
+function play(){tm.forEach(clearTimeout);tm=[];bars.forEach(b=>{b.style.transition="none";b.style.width="0"});sc.forEach(s=>s.classList.remove("on"));
+ sc.forEach((s,i)=>{tm.push(setTimeout(()=>{sc.forEach(x=>x.classList.remove("on"));s.classList.add("on");
+  bars[i].style.transition="width 3s linear";bars[i].style.width="100%";if(i===sc.length-1)tm.push(setTimeout(play,3500))},i*3000))})}
+play();
+</script></body></html>

@@ -407,3 +407,4 @@ footer .social a,.cta .social a{background:rgba(255,255,255,.08);border-color:rg
 .cta.slim h2{font-size:clamp(24px,2.6vw,34px);margin:0;max-width:none}
 .cta.slim .btn{margin:0 0 0 10px;padding:13px 24px}
 @media(max-width:640px){.cta.slim .wrap{flex-direction:column;text-align:center}.cta.slim .btn{margin:6px}}
+.marquee span{color:#fff}

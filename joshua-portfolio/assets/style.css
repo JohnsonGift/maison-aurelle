@@ -354,3 +354,14 @@ section{padding:84px 0}
 .head .eyebrow::after{content:"";width:46px;height:1px;background:var(--gold)}
 @media(max-width:1020px){.head h2{white-space:normal}}
 @media(max-width:640px){section{padding:64px 0}}
+
+/* inner pages: wider intro, smaller closing section */
+.phero p{max-width:940px;font-size:18px;font-weight:500;color:#fff}
+.phero{padding:150px 0 60px}
+.cta{padding:80px 0}
+.cta h2{font-size:clamp(32px,4vw,52px);margin:16px auto}
+.cta p{margin-bottom:28px}
+.case-intro{max-width:900px}
+.case-intro p{margin-top:16px;font-size:17px}
+.vgrid.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1020px){.vgrid.four{grid-template-columns:repeat(2,1fr)}}

@@ -16,15 +16,15 @@
 </div></section>
 
 <section id="frostbuddy">
-  <div class="wrap about" style="align-items:start">
-    <div>
+  <div class="wrap">
+    <div class="case-intro">
       <span class="eyebrow rv">Case 01 · Product &amp; E-commerce</span>
       <h2 class="h2 split">FrostBuddy <em>Bottle Buddy</em></h2>
       <p class="rv d1"><b>The brief:</b> launch a holiday collection for an insulated, leak-proof bottle with festive creative that feels premium and drives shoppers to buy.</p>
       <p class="rv d2"><b>What I delivered:</b> a set of vertical AI product ads for Reels, TikTok and Stories, cinematic close-ups that show off the design, and a seasonal key visual for social and the online store.</p>
       <div class="tags rv d3"><span>AI Product Ads</span><span>9:16 Social Video</span><span>Key Visual</span><span>Holiday Campaign</span></div>
     </div>
-    <div class="vgrid rv d1" style="grid-template-columns:1fr 1fr"><div class="vcard tall" id="fbpost" style="cursor:zoom-in"><img src="media/w/1-t.jpg" alt="FrostBuddy holiday key visual" style="object-position:top"><span class="mini">⤢</span><div class="meta"><small>Client Project</small><h4>Holiday Key Visual</h4></div></div><div id="fb" style="display:contents"></div></div>
+    <div class="vgrid rv d1 four" style="margin-top:44px"><div class="vcard tall" id="fbpost" style="cursor:zoom-in"><img src="media/w/1-t.jpg" alt="FrostBuddy holiday key visual" style="object-position:top"><span class="mini">⤢</span><div class="meta"><small>Client Project</small><h4>Holiday Key Visual</h4></div></div><div id="fb" style="display:contents"></div></div>
   </div>
 </section>
 
@@ -58,6 +58,7 @@
   <div class="wrap">
     <div class="head"><div><span class="eyebrow rv">More Brand Work</span><h2 class="split">Product commercials <em>&amp; brand ads.</em></h2></div><a class="more rv" href="videos.html">All videos →</a></div>
     <div class="vgrid" id="more"></div>
+    <div class="vgrid four" id="more2" style="margin-top:22px"></div>
   </div>
 </section>
 <section class="cta">
@@ -73,7 +74,7 @@
 <script>
 const g=ids=>ids.map(id=>V.find(v=>v[0]===id));
 const fbl=g([0,3,2]);fill('#fb',fbl.map(vcard).join(''));bindVideos(document.getElementById('fb'),fbl);
-const ml=g([462,463,410,333,358,365]);fill('#more',ml.map(vcard).join(''));bindVideos(document.getElementById('more'),ml);
+const ml=g([410,333,365]),m2=g([462,463,425,426]);fill('#more',ml.map(vcard).join(''));fill('#more2',m2.map(vcard).join(''));bindVideos(document.getElementById('more'),ml);bindVideos(document.getElementById('more2'),m2);
 document.getElementById('lbf').onclick=()=>openLB(g([4]),0,'v');
 document.getElementById('vff').onclick=()=>openLB(g([332]),0,'v');
 document.getElementById('fbpost').onclick=()=>openLB([[1,'FrostBuddy — Holiday Key Visual','Client Project']],0,'i');

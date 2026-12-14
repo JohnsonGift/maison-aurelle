@@ -345,3 +345,12 @@ p,li,label,small,span{font-weight:500}
 .nav .burger,.nav:not(.solid) .burger{color:#111827}
 footer,footer a{font-weight:500}
 @media(max-width:1020px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
+
+/* ===== centered one-line headlines, wider text, tighter sections ===== */
+section{padding:84px 0}
+.head{flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:16px;margin-bottom:44px}
+.head h2{max-width:none;white-space:nowrap;font-size:clamp(28px,3.4vw,48px);margin-top:4px}
+.head p{max-width:900px;font-size:17px}
+.head .eyebrow::after{content:"";width:46px;height:1px;background:var(--gold)}
+@media(max-width:1020px){.head h2{white-space:normal}}
+@media(max-width:640px){section{padding:64px 0}}

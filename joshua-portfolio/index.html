@@ -52,22 +52,13 @@
   </div>
 </section>
 
-<!-- SHOWREEL / FEATURED -->
-<section id="showreel" style="padding:20px 0 40px">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="eyebrow rv">AI Video Production</span><h2 class="split">Cinematic AI commercials, <em>made to sell.</em></h2></div>
-      <p class="rv d2">Premium brand films and ads with a studio look, made in days instead of weeks. Turn the sound on. Every piece is scripted, generated, edited, scored and finished by me.</p>
-    </div>
-  </div>
-</section>
 
 <!-- VIDEO WORK -->
-<section class="alt">
+<section class="alt" id="showreel">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">AI Video Portfolio</span><h2 class="split">Ads, brand films &amp; <em>animated stories.</em></h2></div>
-      <a class="more rv" href="videos.html">View all 39 videos →</a>
+      <span class="eyebrow rv">AI Video Production</span><h2 class="split">Cinematic AI commercials, <em>made to sell.</em></h2>
+      <p class="rv d2">Premium brand films and ads with a studio look, made in days instead of weeks. Turn the sound on. Every piece is scripted, generated, edited, scored and finished by me.</p>
     </div>
     <div class="vgrid" id="homeVideos"></div>
     <div style="text-align:center;margin-top:56px" class="rv"><a class="btn btn-line" href="videos.html">Explore the Full Video Gallery →</a></div>
@@ -78,8 +69,7 @@
 <section>
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Client Work</span><h2 class="split">Work delivered for <em>real brands.</em></h2></div>
-      <a class="more rv" href="clients.html">See client projects →</a>
+      <span class="eyebrow rv">Client Work</span><h2 class="split">Work delivered for <em>real brands.</em></h2>
     </div>
     <div class="cases">
       <a class="case rv" href="clients.html#frostbuddy">
@@ -95,6 +85,7 @@
         <div class="body"><small>B2B · Business Services</small><h3>VentureFrame</h3><p>A story-led brand promo that speaks to growing business owners at the moment they're ready to scale.</p><div class="tags"><span>Brand Film</span><span>Storytelling</span><span>Voice &amp; Music</span></div></div>
       </a>
     </div>
+    <div style="text-align:center;margin-top:48px" class="rv"><a class="btn btn-line" href="clients.html">See Full Client Projects →</a></div>
   </div>
 </section>
 
@@ -102,7 +93,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">CRM &amp; Automation</span><h2 class="split">Real workflows from <em>inside the platforms.</em></h2></div>
+      <span class="eyebrow rv">CRM &amp; Automation</span><h2 class="split">Real workflows from <em>inside the platforms.</em></h2>
       <p class="rv d2">Lead capture, instant follow-up, appointment booking, pipeline automation and AI agents, built in GoHighLevel, HubSpot and n8n. Click any workflow to inspect it.</p>
     </div>
     <div class="shots" id="homeShots"></div>
@@ -114,7 +105,7 @@
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Expertise</span><h2 class="split">One partner for your <em>entire growth engine.</em></h2></div>
+      <span class="eyebrow rv">Expertise</span><h2 class="split">One partner for your <em>entire growth engine.</em></h2>
       <p class="rv d2">No juggling five freelancers. I design, build and connect every piece, so your marketing, sales and follow-up work as one system.</p>
     </div>
     <div class="services">
@@ -134,7 +125,8 @@
 <!-- PROCESS -->
 <section class="alt">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow rv">How We Work</span><h2 class="split">A clear path from <em>first call to results.</em></h2></div></div>
+    <div class="head">
+      <span class="eyebrow rv">How We Work</span><h2 class="split">A clear path from <em>first call to results.</em></h2></div>
     <div class="steps">
       <div class="step rv"><div class="dot">I</div><h4>Discovery</h4><p>We map your offer, your customers and where leads and time are being lost today.</p></div>
       <div class="step rv d1"><div class="dot">II</div><h4>Blueprint</h4><p>A written plan covering systems, automations, content and timeline. No surprises.</p></div>
@@ -162,8 +154,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Interactive</span><h2 class="split">Try my systems <em>live.</em></h2></div>
-      <a class="more rv" href="demos.html">Open all live demos →</a>
+      <span class="eyebrow rv">Interactive</span><h2 class="split">Try my systems <em>live.</em></h2>
     </div>
     <div class="demos">
       <a class="demo rv" href="demos/crm.html"><img src="images/work-crm.jpg" alt=""><div><small>Live demo</small><h4>Drag-and-drop CRM Pipeline</h4></div></a>
@@ -171,6 +162,7 @@
       <a class="demo rv d2" href="demos/chatbot.html"><img src="images/work-chatbot.jpg" alt=""><div><small>Live demo</small><h4>AI Booking Chatbot</h4></div></a>
       <a class="demo rv d3" href="demos/ads.html"><img src="images/work-ads.jpg" alt=""><div><small>Live demo</small><h4>Ads Performance Dashboard</h4></div></a>
     </div>
+    <div style="text-align:center;margin-top:48px" class="rv"><a class="btn btn-line" href="demos.html">Open All Live Demos →</a></div>
   </div>
 </section>
 
@@ -210,10 +202,10 @@
 
 <script src="assets/site.js"></script>
 <script>
-const homeV=[356,365,383,370,348,364].map(id=>V.find(v=>v[0]===id));
+const homeV=[356,365,383].map(id=>V.find(v=>v[0]===id));
 fill('#homeVideos',homeV.map(vcard).join(''));
 const ALL=[...SHOTS.ghl,...SHOTS.hubspot,...SHOTS.n8n];
-const hs=[[65,'n8n',1],[47,'GoHighLevel'],[12,'HubSpot'],[70,'n8n',1],[50,'GoHighLevel'],[13,'HubSpot']].map(([id,t,d])=>[ALL.find(s=>s[0]===id),t,d]);
+const hs=[[65,'n8n',1],[47,'GoHighLevel'],[12,'HubSpot']].map(([id,t,d])=>[ALL.find(s=>s[0]===id),t,d]);
 fill('#homeShots',hs.map(([s,t,d],i)=>shot(s,i,t,d)).join(''));
 bindShots(document.getElementById('homeShots'),hs.map(x=>x[0]),'Workflow');
 document.getElementById('cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);

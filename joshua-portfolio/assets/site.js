@@ -123,7 +123,7 @@ const ICON={
 const socialRow=`<div class="social">${[['ig','Instagram'],['li','LinkedIn'],['wa','WhatsApp']].map(([k,t])=>`<a href="${LINKS[k]}" target="_blank" rel="noopener" aria-label="${t}" title="${t}" class="s-${k}">${ICON[k]}</a>`).join('')}</div>`;
 const upBtn=`<a class="btn btn-gold" href="${LINKS.upwork}" target="_blank" rel="noopener">Hire Me on Upwork →</a>`;
 document.querySelectorAll('footer .wrap').forEach(w=>{w.insertAdjacentHTML('beforeend',socialRow);w.querySelector('nav').insertAdjacentHTML('beforeend',`<a href="${LINKS.upwork}" target="_blank" rel="noopener" class="gold">Upwork ↗</a>`)});
-document.querySelectorAll('.cta .wrap').forEach(w=>{const b=w.querySelector('.btn');if(b){b.classList.remove('btn-gold');b.classList.add('btn-line');b.insertAdjacentHTML('beforebegin',upBtn+' ')}w.insertAdjacentHTML('beforeend',`<div class="cta-social"><span>Or message me directly</span>${socialRow}</div>`)});
+document.querySelectorAll('.cta .wrap').forEach(w=>{const b=w.querySelector('.btn');if(b){b.classList.remove('btn-gold');b.classList.add('btn-line');b.insertAdjacentHTML('beforebegin',upBtn+' ')}});
 document.querySelectorAll('[data-social]').forEach(el=>el.innerHTML=socialRow);
 document.querySelectorAll('[data-upwork]').forEach(a=>{a.href=LINKS.upwork;a.target='_blank';a.rel='noopener'});
 

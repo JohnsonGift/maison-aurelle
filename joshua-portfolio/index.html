@@ -23,7 +23,7 @@
       <p class="lead rv d2">I'm <b>Joshua Ikujuni Ayobamidele</b>. I help founders and growing companies scale without adding headcount. I build <b>GoHighLevel &amp; HubSpot CRMs</b> that never lose a lead, <b>automations and AI agents</b> that follow up while you sleep, and <b>cinematic AI video ads</b> that stop the scroll and sell.</p>
       <div class="hero-ctas rv d3">
         <a class="btn btn-gold" href="#contact">Book a Strategy Call →</a>
-        <a class="btn btn-line" href="#showreel">▶ Watch the Showreel</a>
+        <a class="btn btn-line" href="videos.html">▶ Watch My Videos</a>
       </div>
       <div class="trust rv d4"><span>GoHighLevel &amp; HubSpot</span><span>n8n · Zapier · Make</span><span>Meta &amp; Google Ads</span><span>AI Video Production</span></div>
     </div>
@@ -47,24 +47,17 @@
     <div class="stats rv">
       <div class="stat"><b data-n="100" data-s="+">0</b><span>AI videos &amp; ads delivered</span></div>
       <div class="stat"><b data-n="35" data-s="+">0</b><span>CRM &amp; automation workflows</span></div>
-      <div class="stat"><b data-n="9">0</b><span>Growth services, one partner</span></div>
       <div class="stat"><b data-n="24" data-s="/7">0</b><span>Your systems keep working</span></div>
     </div>
   </div>
 </section>
 
 <!-- SHOWREEL / FEATURED -->
-<section id="showreel" style="padding-top:20px">
+<section id="showreel" style="padding:20px 0 40px">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Featured Film</span><h2 class="split">Cinematic AI commercials, <em>made to sell.</em></h2></div>
+      <div><span class="eyebrow rv">AI Video Production</span><h2 class="split">Cinematic AI commercials, <em>made to sell.</em></h2></div>
       <p class="rv d2">Premium brand films and ads with a studio look, made in days instead of weeks. Turn the sound on. Every piece is scripted, generated, edited, scored and finished by me.</p>
-    </div>
-    <div class="film rv" data-feature="356">
-      <img src="media/p/356.jpg" alt="Luxury serum commercial">
-      <span class="play">▶</span>
-      <div class="cap"><small>AI Commercial · 1:02</small><h3>Luxury Serum — Cinematic Commercial</h3></div>
-      <div class="sound"><span class="eq"><i></i><i></i><i></i><i></i></span>Best with sound</div>
     </div>
   </div>
 </section>
@@ -223,7 +216,6 @@ const ALL=[...SHOTS.ghl,...SHOTS.hubspot,...SHOTS.n8n];
 const hs=[[65,'n8n',1],[47,'GoHighLevel'],[12,'HubSpot'],[70,'n8n',1],[50,'GoHighLevel'],[13,'HubSpot']].map(([id,t,d])=>[ALL.find(s=>s[0]===id),t,d]);
 fill('#homeShots',hs.map(([s,t,d],i)=>shot(s,i,t,d)).join(''));
 bindShots(document.getElementById('homeShots'),hs.map(x=>x[0]),'Workflow');
-document.querySelector('.film').onclick=()=>openLB([V.find(v=>v[0]===356)],0,'v');
 document.getElementById('cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
   location.href=`mailto:joshuacog331@gmail.com?subject=${encodeURIComponent('New project: '+f.get('service')+' — '+f.get('name'))}&body=${encodeURIComponent(`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nCompany: ${f.get('company')}\nService: ${f.get('service')}\n\n${f.get('msg')}`)}`};
 refresh();

@@ -323,3 +323,25 @@ footer{background:#0b1a36;border-top:0}
 @media(max-width:1020px){.links.open{background:#fff}.links.open a{color:var(--txt)!important}}
 .about .pic img{filter:none}
 .lb img{background:#fff}
+
+/* ===== READABILITY: black, medium-weight text ===== */
+:root{--mut:#111827}
+.hero,.phero,.cta,.marquee,footer,.lb,.film,.vcard,.badge{--mut:#ffffff}
+body{font-weight:500}
+p,li,label,small,span{font-weight:500}
+.hero .lead,.hero .lead b{color:#fff;font-weight:500}
+.about p,.about p b{font-weight:500;color:#111827}
+.case .body p,.svc p,.step p,.head p,.shot .t h4{color:#111827}
+.stat span{color:#111827;font-size:14px}
+.tags span{color:#111827;font-size:12px;border-color:rgba(15,31,61,.2)}
+.trust{color:#fff;font-size:14px}
+.stats{grid-template-columns:repeat(3,1fr)}
+/* nav: always white with black links */
+.nav,.nav.solid{background:rgba(255,255,255,.97);padding:14px 0;border-bottom:1px solid rgba(15,31,61,.08);box-shadow:0 6px 24px rgba(15,31,61,.06)}
+.nav .brand,.nav:not(.solid) .brand{color:#111827;font-weight:500}
+.nav .links a,.nav:not(.solid) .links a,.nav:not(.solid) .links a:not(.on){color:#111827;font-weight:600;font-size:13.5px}
+.nav .links a.on{color:#2f5bea}
+.nav .mono,.nav:not(.solid) .mono{border-color:#2f5bea;color:#2f5bea}
+.nav .burger,.nav:not(.solid) .burger{color:#111827}
+footer,footer a{font-weight:500}
+@media(max-width:1020px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}

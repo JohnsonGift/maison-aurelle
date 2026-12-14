@@ -75,8 +75,6 @@ const SHOTS = {
     [17,"Multi-path Nurture Workflow"],
     [42,"Large-scale Nurture Programme"],
     [14,"Sequential Follow-up Workflow"],
-    [39,"Enrolment & Re-engagement Flow"],
-    [41,"Onboarding Sequence"],
   ],
   n8n:[
     [65,"Multi-Platform Social Media Content Generator & Auto-Publisher"],

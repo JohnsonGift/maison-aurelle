@@ -110,6 +110,23 @@ document.body.insertAdjacentHTML('beforeend',`
 </div></footer>
 <div class="lb"><button class="x" aria-label="Close">✕</button><button class="nv pv">‹</button><button class="nv nx">›</button><div class="box"></div></div>`);
 
+
+/* ===== SOCIAL LINKS ===== */
+const LINKS={upwork:"https://www.upwork.com/freelancers/~010fd2cb6ad5891b03",
+ ig:"https://www.instagram.com/joshuaay",
+ li:"https://www.linkedin.com/in/joshua-ikujuni-67951a3a7",
+ wa:"https://wa.me/13215283858"};
+const ICON={
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM.5 8h4v16h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.1c0-1.7-.03-3.9-2.37-3.9-2.37 0-2.73 1.85-2.73 3.77V24h-4V8z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>'};
+const socialRow=`<div class="social">${[['ig','Instagram'],['li','LinkedIn'],['wa','WhatsApp']].map(([k,t])=>`<a href="${LINKS[k]}" target="_blank" rel="noopener" aria-label="${t}" title="${t}" class="s-${k}">${ICON[k]}</a>`).join('')}</div>`;
+const upBtn=`<a class="btn btn-gold" href="${LINKS.upwork}" target="_blank" rel="noopener">Hire Me on Upwork →</a>`;
+document.querySelectorAll('footer .wrap').forEach(w=>{w.insertAdjacentHTML('beforeend',socialRow);w.querySelector('nav').insertAdjacentHTML('beforeend',`<a href="${LINKS.upwork}" target="_blank" rel="noopener" class="gold">Upwork ↗</a>`)});
+document.querySelectorAll('.cta .wrap').forEach(w=>{const b=w.querySelector('.btn');if(b){b.classList.remove('btn-gold');b.classList.add('btn-line');b.insertAdjacentHTML('beforebegin',upBtn+' ')}w.insertAdjacentHTML('beforeend',`<div class="cta-social"><span>Or message me directly</span>${socialRow}</div>`)});
+document.querySelectorAll('[data-social]').forEach(el=>el.innerHTML=socialRow);
+document.querySelectorAll('[data-upwork]').forEach(a=>{a.href=LINKS.upwork;a.target='_blank';a.rel='noopener'});
+
 /* ===== RENDER HELPERS ===== */
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function vcard(v,i){const[id,t,c,vert]=v;return `<div class="vcard rv d${i%4} ${vert?'tall':''}" data-v="${id}" data-i="${i}">
